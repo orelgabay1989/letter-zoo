@@ -1,0 +1,85 @@
+/* מי שונה? - id "odd": all cards are the same letter/number except one. */
+(() => {
+const LZ = window.LZ, $ = s => document.querySelector('#odd ' + s), $$ = s => [...document.querySelectorAll('#odd ' + s)];
+let O = null, built = false;
+const SPK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const kind = () => LZ.S.oddKind === 'num' ? 'num' : 'ltr';
+const prompt = () => [kind() === 'num' ? 'p_oddnum' : 'p_odd'];
+
+function build() {
+  built = true;
+  const sec = document.getElementById('odd');
+  sec.innerHTML = `<div class="ask"><button class="btn again" data-again>${SPK}שׁוּב</button><div class="card kind" role="group" aria-label="מה מופיע בכרטיסים"><button data-kind="ltr" aria-label="אותיות">אבג</button><button data-kind="num" aria-label="מספרים">123</button></div></div><div id="oddField"><div id="oddGrid"></div></div>`;
+  sec.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !sec.contains(b)) return;
+    if (b.dataset.again !== undefined) { if (O && !O.lock) LZ.play(prompt()); return; }
+    if (b.dataset.kind) { if (O && O.lock) return; if (b.dataset.kind === kind()) { LZ.play(prompt()); return; } LZ.S.oddKind = b.dataset.kind; LZ.save(); round(false); return; }
+    if (b.classList.contains('oc')) tap(b);
+  });
+}
+function paintKind() { $$('.kind button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kind === kind()))); }
+
+function pickOdd(x, num, s) {
+  const S = LZ.S, tw = num ? LZ.nlook(x) : LZ.look(x);
+  if (s >= 2 && tw.length) return LZ.pick(tw);
+  const inPlay = num ? S.nums : [...new Set(S.active.concat(S.earned))];
+  const all = num ? LZ.NORDER : LZ.ORDER;
+  let pool = inPlay.filter(k => k !== x && !tw.includes(k));
+  if (!pool.length) pool = all.filter(k => k !== x && !tw.includes(k));
+  if (!pool.length) pool = all.filter(k => k !== x);
+  return LZ.pick(pool);
+}
+function round(first) {
+  const num = kind() === 'num';
+  const x = num ? LZ.pickNum() : LZ.pickTarget();
+  const s = num ? LZ.nsc(x) : LZ.sc(x);
+  const n = s <= 1 ? 4 : s <= 3 ? 5 : 6;
+  const y = pickOdd(x, num, s);
+  O = { x, y, num, wrong: 0, lock: false };
+  LZ.save(); paintKind();
+  const BY = num ? LZ.NBY : LZ.BY;
+  const keys = LZ.shuffle(Array(n - 1).fill(x).concat(y));
+  $('#oddGrid').innerHTML = keys.map(k => `<button class="btn choice oc" data-k="${k}" aria-label="${BY[k].name}"><span class="ltr${BY[k].ch.length > 1 ? ' two' : ''}">${BY[k].ch}</span></button>`).join('');
+  layout();
+  LZ.later(() => { if (O && !O.lock) LZ.play(prompt()); }, 300);
+}
+// Pick the column count that gives the biggest square cards inside the field.
+function layout() {
+  const f = $('#oddField'), g = $('#oddGrid');
+  if (!f || !g) return;
+  const n = g.children.length, W = f.clientWidth, H = f.clientHeight;
+  if (!n || !W || !H) return;
+  const gap = Math.max(10, Math.min(24, Math.round(Math.min(W, H) * .04)));
+  let best = 0, cols = 1;
+  for (let c = 1; c <= n; c++) {
+    const r = Math.ceil(n / c), s = Math.min((W - gap * (c - 1)) / c, (H - gap * (r - 1)) / r);
+    if (s > best + 0.5) { best = s; cols = c; }
+  }
+  const s = Math.max(72, Math.min(230, Math.floor(best)));
+  f.style.setProperty('--os', s + 'px'); f.style.setProperty('--og', gap + 'px');
+  g.style.width = (cols * s + (cols - 1) * gap) + 'px';
+}
+function tap(b) {
+  if (!O || O.lock) return;
+  const k = b.dataset.k;
+  if (k === O.y) {
+    O.lock = true; b.classList.remove('hint', 'shake'); b.classList.add('yes');
+    $$('.oc').forEach(c => c.classList.remove('hint'));
+    const { x, y, num } = O;
+    LZ.confetti(14);
+    LZ.play(['n_' + y], () => {
+      $$('.oc').forEach(c => { if (c !== b) c.classList.add('lit'); });
+      LZ.play(['n_' + x], () => LZ.play([LZ.pick(LZ.PRAISE)], () => LZ.afterRound(round, num)));
+    });
+  } else {
+    O.wrong++;
+    b.classList.remove('shake'); void b.offsetWidth; b.classList.add('no', 'shake');
+    if (O.wrong >= 2) { const c = $(`.oc[data-k="${O.y}"]`); if (c) c.classList.add('hint'); }
+    LZ.play(['n_' + O.x].concat(prompt()));
+  }
+}
+LZ.register('odd', {
+  start(first) { if (!built) build(); O = null; round(first); },
+  resize() { layout(); },
+});
+})();
