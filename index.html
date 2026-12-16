@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>גן החיות של האותיות</title>
-<meta name="claude:search" content="משחק לימוד אותיות בעברית לילדים צעירים: כל אות מא׳ ועד ת׳ גרה עם חבר שהשם שלו מתחיל בה, וכל לחיצה על אות משמיעה את שמה בקול. שבעה משחקים: לוח החברים, מצא את האות ששמעת, מי מתחבא – רואים אות ומנסים להגיד את שמה, מי שונה – מוצאים את האות או המספר השונים בין דומים, בלונים – מפוצצים את כל הבלונים עם האות או המספר ששומעים, זיכרון – זוגות של אות וחבר או מספר ונקודות, ובוא נספור – סופרים חיות ובוחרים את הספרה. נוף מאויר של גבעות ושמיים עם כרטיסים גדולים לאצבעות קטנות. A Hebrew alphabet and numbers 1-10 game with spoken names, like talking alef-bet flashcards, a balloon pop, a memory pairs game and a counting game.">
+<meta name="claude:search" content="משחק לימוד אותיות בעברית לילדים צעירים: כל אות מא׳ ועד ת׳ גרה עם חבר שהשם שלו מתחיל בה, וכל לחיצה על אות משמיעה את שמה בקול. תשעה משחקים: לוח החברים, מצא את האות ששמעת, מי מתחבא – רואים אות ומנסים להגיד את שמה, מי שונה – מוצאים את האות או המספר השונים בין דומים, בלונים – מפוצצים את כל הבלונים עם האות או המספר ששומעים, ציור באצבע – צובעים אות או מספר, השם שלי – בונים את השם מאותיות, בוא נספור – סופרים חיות ובוחרים את הספרה, ותשים בסל – מכניסים לסל כמה פירות שהמספר אומר. נוף מאויר של גבעות ושמיים עם כרטיסים גדולים לאצבעות קטנות. A Hebrew alphabet and numbers 1-10 game with spoken names, like talking alef-bet flashcards, a balloon pop, finger tracing, a name builder and counting games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
 --card:light-dark(#fffaf0,#1b2548);--edge:light-dark(#e2cfa9,#0d1430);--ink:light-dark(#1e2a55,#f6f1e2);--soft:light-dark(#59627f,#b9c1de);
 --title:light-dark(#0f3567,#ffffff);--letter:light-dark(#1c2a72,#ffe6a0);
 --acc:light-dark(#ef6c00,#ffab4a);--gold:#ffc531;--ok:light-dark(#d9f5d4,#1f4d33);--okline:light-dark(#2fa84f,#59d987);
---m1:light-dark(#ffd84d,#6e5207);--m2:light-dark(#ffa585,#743022);--m3:light-dark(#a4df80,#2a5925);--m4:light-dark(#9fd8ff,#1d4f7a);--m5:light-dark(#cdb9ff,#3e2c72);--m6:light-dark(#ffbcdc,#6b2447);--m7:light-dark(#8fe3d6,#145349);--mink:light-dark(#1e2a55,#fff6df);
+--m1:light-dark(#ffd84d,#6e5207);--m2:light-dark(#ffa585,#743022);--m3:light-dark(#a4df80,#2a5925);--m4:light-dark(#9fd8ff,#1d4f7a);--m5:light-dark(#cdb9ff,#3e2c72);--m6:light-dark(#ffbcdc,#6b2447);--m7:light-dark(#8fe3d6,#145349);--m8:light-dark(#dcef8e,#3f5414);--m9:light-dark(#f6d6a8,#5e3f1a);--mink:light-dark(#1e2a55,#fff6df);
 --inv:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--inv:1}}
 :root[data-theme=light]{color-scheme:light;--inv:0}
@@ -72,7 +72,7 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 .modes{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;width:100%;--per:2;--gap:22px}
 .modes>.mode{flex:0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per))}
 @media (min-width:760px){.modes{--per:3}}
-@media (min-width:1000px){.modes{--per:4}}
+@media (min-width:1000px){.modes{--per:5}.mode .art{zoom:.8}}
 .mode{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:clamp(160px,30vh,250px);padding:18px;color:var(--mink);font-size:clamp(23px,3vw,29px);font-weight:800}
 .m1{background:var(--m1);--edge:light-dark(#d4a51a,#3f2f04)}
 .m2{background:var(--m2);--edge:light-dark(#e07a57,#45190f)}
@@ -81,10 +81,12 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 .m5{background:var(--m5);--edge:light-dark(#9d83e8,#251a47)}
 .m6{background:var(--m6);--edge:light-dark(#e486b4,#41142b)}
 .m7{background:var(--m7);--edge:light-dark(#4fc2b0,#0b332d)}
-.mc{width:58px;height:74px;border-radius:12px;background:var(--card);display:grid;place-items:center;box-shadow:0 4px 0 rgb(0 0 0/.12)}
-.mc .ltr{font-size:42px}.mc .emo{font-size:38px}
-.mc.back{background:repeating-linear-gradient(45deg,var(--acc) 0 8px,light-dark(#ffc98a,#8a4e12) 8px 16px);transform:rotate(-6deg)}
-.mc:last-child{transform:rotate(5deg) translateY(4px)}
+.m8{background:var(--m8);--edge:light-dark(#a8c44f,#28360b)}
+.m9{background:var(--m9);--edge:light-dark(#d6a866,#3b270f)}
+.trl{font-size:88px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:3px var(--mink);paint-order:stroke}
+.art .fing{font-size:46px;margin-inline-start:-34px;margin-top:40px}
+.tiles .chip{width:50px;height:58px;font-size:34px}
+.bsk{position:relative}.bsk .emo{font-size:60px}.bsk .chip{position:absolute;top:-6px;right:-30px;width:46px;height:50px;font-size:32px;direction:ltr}
 .chicks{gap:4px}.chicks .emo{position:relative;font-size:50px}
 .chicks b{position:absolute;top:-10px;right:-6px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font:800 17px/1 Rubik,sans-serif}
 .mbal{position:relative;width:62px;height:84px;color:var(--c)}
@@ -103,8 +105,8 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 .mb svg{position:absolute;inset:auto 0 0 0;width:150px;height:80px}
 .mb .emo{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-size:52px}
 .mb .ltr{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:38px;background:var(--card);border:4px solid var(--wood);border-radius:12px;padding:2px 12px}
-@media (max-width:560px){#home{gap:12px}#home h1{font-size:30px}.modes{--gap:12px;gap:12px}.mode{min-height:124px;gap:6px;padding:10px 6px;font-size:20px}.art{zoom:.62}.got{padding:8px 14px;font-size:16px}#gotRow{font-size:24px}}
-@media (max-height:500px) and (min-width:640px){.modes{--per:4;--gap:14px;gap:14px}.mode{min-height:108px;gap:4px;padding:8px;font-size:20px}.art{zoom:.58}#home h1{font-size:30px}#home{gap:10px}}
+@media (max-width:560px){#home{gap:10px}#home h1{font-size:28px}.modes{--gap:10px;gap:10px}.mode{min-height:104px;gap:4px;padding:8px 6px;font-size:19px}.art{zoom:.52}.got{padding:8px 14px;font-size:16px}#gotRow{font-size:24px}}
+@media (max-height:500px) and (min-width:640px){.modes{--per:5;--gap:14px;gap:14px}.mode{min-height:108px;gap:4px;padding:8px;font-size:20px}.art{zoom:.58}#home h1{font-size:30px}#home{gap:10px}}
 .got{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;padding:14px 22px;font-size:18px}
 .got b{color:var(--acc);font-size:24px}
 #gotRow{font-size:30px;letter-spacing:4px}
@@ -213,28 +215,6 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 #odd .oc.hint{box-shadow:0 6px 0 var(--edge),0 0 0 10px rgb(255 197 49/.85);animation:oddglow .8s ease-in-out infinite alternate}
 @keyframes oddglow{to{box-shadow:0 6px 0 var(--edge),0 0 0 15px rgb(255 197 49/.4)}}
 
-/* זיכרון */
-#memory{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,14px)}
-#memory .ask{flex-wrap:wrap;justify-content:center}
-#memory #mgrid{position:relative;width:100%;flex:1 1 0;min-height:160px}
-#memory #mboard{position:absolute;inset:0;display:grid;justify-content:center;align-content:center;gap:12px;grid-template-columns:repeat(var(--cols,2),var(--cw,96px));grid-auto-rows:var(--chh,106px)}
-#memory .mcard{position:relative;width:var(--cw);height:var(--chh);padding:0;border:0;background:none;box-shadow:none;border-radius:20px;perspective:700px}
-#memory .mi{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .4s cubic-bezier(.3,1.2,.5,1)}
-#memory .mcard.up .mi{transform:rotateY(180deg)}
-#memory .mf{position:absolute;inset:0;border-radius:20px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 6px 0 var(--edge),0 12px 22px rgb(10 30 60/.14)}
-#memory .mback{background:repeating-linear-gradient(45deg,var(--acc) 0 10px,light-dark(#ffc98a,#8a4e12) 10px 20px);border:5px solid var(--card)}
-#memory .mfront{background:var(--card);transform:rotateY(180deg)}
-#memory .mcard.done .mfront{background:var(--ok);--edge:var(--okline)}
-#memory .mcard.bad{animation:shake .42s}
-#memory .mfront .ltr{font-size:calc(var(--cw) * .62)}
-#memory .mfront .ltr.two{font-size:calc(var(--cw) * .46);letter-spacing:-.04em;direction:ltr}
-#memory .mfront .ltr.dig{direction:ltr}
-#memory .mfront .emo{font-size:calc(var(--cw) * .56)}
-#memory .dice{position:absolute;inset:14% 14%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);direction:ltr}
-#memory .dice.d10{grid-template-rows:repeat(4,1fr)}
-#memory .dice i{place-self:center;width:calc(var(--cw) * .17);aspect-ratio:1;border-radius:50%;background:var(--acc)}
-#memory .dice.d10 i{width:calc(var(--cw) * .13)}
-
 /* בּוֹא נִסְפֹּר */
 #count{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,14px)}
 #count .ask{width:100%;justify-content:center;gap:10px}
@@ -261,6 +241,67 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 #count .an.wig .em{animation:cwig .4s}
 @keyframes cwig{25%{transform:rotate(-12deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-5deg)}}
 
+/* צִיּוּר בָּאֶצְבַּע - finger tracing */
+#trace{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,14px)}
+#trace .ask{flex-wrap:wrap;justify-content:center}
+#trace .erase{min-width:72px;min-height:60px;padding:0 18px;font-size:34px;line-height:1;display:inline-grid;place-items:center}
+#trace .trwrap{position:relative;width:100%;flex:1 1 0px;min-height:160px;border-radius:28px;background:var(--card);box-shadow:inset 0 0 0 4px var(--edge);overflow:hidden}
+#trace canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#trace .ink{touch-action:none;-webkit-touch-callout:none}
+#trace .cue{position:absolute;top:8px;right:12px;font-size:clamp(34px,6vw,52px);line-height:1;pointer-events:none;opacity:.9}
+#name{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,14px)}
+#name[hidden]{display:none}
+#name .ask{flex-wrap:wrap;justify-content:center}
+#name .ask[hidden]{display:none}
+#name #nmBody{position:relative;width:100%;flex:1 1 0px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--mid,12px);--ss:64px;--sg:6px;--ts:90px;--tg:12px}
+#name #nmSlots{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sg);direction:rtl}
+#name .ns{position:relative;width:var(--ss);height:var(--ss);flex:none;border-radius:clamp(8px,calc(var(--ss) * .2),20px);background:var(--card);border:3px dashed var(--edge);display:grid;place-items:center;box-sizing:border-box}
+#name .ns .ltr{font-size:calc(var(--ss) * .66);line-height:1;opacity:.2;direction:ltr}
+#name .ns.cur{border-style:solid;border-color:var(--acc);box-shadow:0 0 0 4px rgb(255 197 49/.7);animation:nmpulse 1s ease-in-out infinite alternate}
+#name .ns.full{border-style:solid;border-color:var(--okline);background:var(--ok)}
+#name .ns.full .ltr{opacity:1}
+#name .ns.lit{background:var(--ok);border-color:var(--okline);box-shadow:0 0 0 4px var(--gold)}
+#name .ns.lit .ltr{opacity:1}
+@keyframes nmpulse{to{box-shadow:0 0 0 8px rgb(255 197 49/.3)}}
+#name #nmTiles{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:var(--tg);direction:rtl}
+#name .nt{width:var(--ts);height:var(--ts);aspect-ratio:auto;flex:none;display:grid;place-items:center;padding:0;border-radius:clamp(16px,calc(var(--ts) * .16),28px)}
+#name .nt .ltr{font-size:calc(var(--ts) * .64);direction:ltr;pointer-events:none}
+#name .nt.gone{visibility:hidden;pointer-events:none}
+#name .nt.hint{box-shadow:0 6px 0 var(--edge),0 0 0 10px rgb(255 197 49/.85);animation:nmglow .8s ease-in-out infinite alternate}
+@keyframes nmglow{to{box-shadow:0 6px 0 var(--edge),0 0 0 15px rgb(255 197 49/.4)}}
+#name .nmempty{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+#name .nmico{font-size:clamp(72px,16vh,120px);line-height:1}
+#name .nmempty p{margin:0;font-size:24px;font-weight:700}
+#name .nmempty .btn{min-height:60px;padding:8px 32px;font-size:24px;font-weight:800}
+/* תָּשִׂים בַּסַּל */
+#basket{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,14px)}
+#basket .ask{width:100%;justify-content:center;gap:10px}
+#basket .dg{width:clamp(110px,30vw,150px);height:84px;min-height:72px;padding:0;display:grid;place-items:center;cursor:pointer}
+#basket .dg .ltr{font-size:clamp(52px,11vw,66px);direction:ltr}
+#basket .ask .again{flex:none}
+#basket .hintd{display:flex;align-items:center}
+#basket .hintd[hidden]{display:none}
+#basket .hintd .cnt{max-width:150px;gap:5px}
+#basket .hintd .cnt i{width:16px;height:16px}
+#basket .pile{position:relative;width:100%;flex:1 1 0px;min-height:70px;border-radius:28px;background:linear-gradient(var(--h1),var(--h2));box-shadow:inset 0 -8px 0 var(--h3),0 6px 0 var(--h3d);overflow:hidden;--bs:80px}
+#basket .pf{position:absolute;width:var(--bs);height:var(--bs);margin-left:calc(var(--bs) * -.5);margin-top:calc(var(--bs) * -.5);border:0;background:none;padding:0;border-radius:50%;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+#basket .pf .emo{font-size:calc(var(--bs) * .72);display:block}
+#basket .bottom{width:100%;display:flex;gap:12px;align-items:stretch;height:clamp(104px,23vh,170px);flex:none;padding-bottom:8px}
+#basket .bin{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;padding:10px;--fs:48px;border:6px solid var(--wood);border-radius:12px 12px 36px 36px;background:repeating-linear-gradient(90deg,transparent 0 14px,rgb(0 0 0/.07) 14px 16px),repeating-linear-gradient(0deg,var(--card) 0 14px,var(--edge) 14px 17px);box-shadow:0 6px 0 var(--woodd)}
+#basket .bf{width:var(--fs);height:var(--fs);border:0;background:none;padding:0;border-radius:50%;display:grid;place-items:center;flex:none;-webkit-tap-highlight-color:transparent}
+#basket .bf .emo{font-size:calc(var(--fs) * .78);display:block}
+#basket .bf.lit{background:rgb(255 197 49/.65);box-shadow:0 0 0 3px var(--gold)}
+#basket .bf.lit .emo{transform:scale(1.12)}
+#basket .fr.pop .emo{animation:bpop .3s ease-out}
+@keyframes bpop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+#basket .chk{flex:none;width:clamp(84px,22vw,120px);min-height:72px;padding:0;display:grid;place-items:center;font-size:clamp(54px,12vw,72px);background:var(--ok);color:var(--okline);--edge:var(--okline)}
+#basket .chk.yes{background:var(--okline);color:#fff}
+@media (max-height:500px){
+  #basket .dg{height:68px}
+  #basket .dg .ltr{font-size:46px}
+  #basket .again{min-height:68px;padding:6px 16px;font-size:22px}
+  #basket .bottom{height:100px;padding-bottom:6px}
+}
 /* overlays */
 #pop,#parent{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgb(8 18 48/.55)}
 .pc{width:min(100%,520px);max-height:100%;overflow:auto;padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -284,6 +325,7 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 .pbtn{min-height:46px;padding:0 18px;border-radius:14px;font-size:16px;font-weight:700}
 .pbtn.arm{background:#d93a3a;color:#fff;--edge:#9c1f1f}
+.nmin{font:inherit;font-size:22px;font-weight:700;width:min(100%,260px);min-height:50px;margin-top:6px;padding:6px 14px;border-radius:14px;border:2px solid var(--edge);background:var(--card);color:var(--ink)}
 .chk{display:flex;gap:10px;align-items:center;min-height:46px;margin-top:10px;font-size:16px;cursor:pointer}
 .chk input{width:24px;height:24px;accent-color:var(--acc)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
@@ -351,9 +393,11 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
       <button class="btn mode m2" data-go="find"><span class="art"><svg class="spk" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="chip ltr">ש</span><span class="chip ltr on">ג</span><span class="chip ltr">ל</span></span><span>מְצָא אֶת הָאוֹת</span></button>
       <button class="btn mode m3" data-go="peek"><span class="art"><span class="mb"><span class="emo">🐵</span><svg viewBox="0 0 400 240"><use href="#bush"/></svg><span class="ltr">ק</span></span></span><span>מִי מִתְחַבֵּא?</span></button>
       <button class="btn mode m5" data-go="odd"><span class="art"><span class="chip ltr">ד</span><span class="chip ltr on">ר</span><span class="chip ltr">ד</span></span><span>מִי שׁוֹנֶה?</span></button>
+      <button class="btn mode m6" data-go="trace"><span class="art"><span class="trl">ב</span><span class="emo fing">👆</span></span><span>צִיּוּר בָּאֶצְבַּע</span></button>
+      <button class="btn mode m8" data-go="name"><span class="art tiles" id="nameArt"><span class="chip ltr">שׁ</span><span class="chip ltr on">ם</span></span><span>הַשֵּׁם שֶׁלִּי</span></button>
       <button class="btn mode m4" data-go="balloon"><span class="art"><span class="mbal" style="--c:#ff6b7d"><svg viewBox="0 0 100 130"><use href="#bln"/></svg><span class="ltr">א</span></span><span class="mbal" style="--c:#5ab8ff"><svg viewBox="0 0 100 130"><use href="#bln"/></svg><span class="ltr">3</span></span><span class="mbal" style="--c:#ffb02e"><svg viewBox="0 0 100 130"><use href="#bln"/></svg><span class="ltr">ב</span></span></span><span>בָּלוֹנִים</span></button>
-      <button class="btn mode m6" data-go="memory"><span class="art"><span class="mc back"></span><span class="mc"><span class="ltr">ג</span></span><span class="mc"><span class="emo">🐫</span></span></span><span>זִכָּרוֹן</span></button>
       <button class="btn mode m7" data-go="count"><span class="art chicks"><span class="emo">🐥<b>1</b></span><span class="emo">🐥<b>2</b></span><span class="emo">🐥<b>3</b></span></span><span>בּוֹא נִסְפֹּר</span></button>
+      <button class="btn mode m9" data-go="basket"><span class="art"><span class="bsk"><span class="emo">🧺</span><span class="chip ltr">3</span></span><span class="emo" style="font-size:40px">🍎🍎🍎</span></span><span>תָּשִׂים בַּסַּל</span></button>
     </div>
     <div class="card got"><span>חברים שלמדת: <b id="gotN">0</b> מתוך 22</span><span id="gotRow" class="emo"></span></div>
   </section>
@@ -384,8 +428,10 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
   </section>
 
   <section id="odd" hidden></section>
-  <section id="memory" hidden></section>
   <section id="count" hidden></section>
+  <section id="trace" hidden></section>
+  <section id="name" hidden></section>
+  <section id="basket" hidden></section>
 </main>
 </div>
 
@@ -394,17 +440,22 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 <div id="parent" hidden>
   <div class="card pp" role="dialog" aria-modal="true" aria-labelledby="ppT">
     <div class="pphead"><h2 id="ppT">להורים</h2><button class="btn pbtn" id="ppClose">סגירה</button></div>
-    <p>כל אות גרה עם חבר שהשם שלו מתחיל בה, וכל לחיצה על אות משמיעה את השם שלה. המשחק מתחיל בארבע אותיות, ומוסיף אות חדשה רק כשהקודמות כבר מוכרות. ההתקדמות נמדדת לפי הצלחה בניסיון הראשון במשחקים "מצא את האות", "בלונים" ו"בוא נספור".</p>
+    <p>כל אות גרה עם חבר שהשם שלו מתחיל בה, וכל לחיצה על אות משמיעה את השם שלה. המשחק מתחיל בארבע אותיות, ומוסיף אות חדשה רק כשהקודמות כבר מוכרות. ההתקדמות נמדדת לפי הצלחה בניסיון הראשון במשחקים "מצא את האות", "בלונים", "בוא נספור" ו"תשים בסל".</p>
     <ul>
       <li><b>חברים</b>: לוח כל האותיות. לחיצה משמיעה את שם האות ואת החבר שלה. זה גם המקום לבדוק שהקול נשמע טוב.</li>
       <li><b>מצא את האות</b>: הוא שומע שם של אות ובוחר אותה. טעות לא נענשת: האות שנלחצה אומרת את השם שלה, והשאלה חוזרת. אחרי שתי טעויות האות הנכונה מהבהבת.</li>
       <li><b>בלונים</b>: אותיות (או מספרים, בכפתור 123) מפוזרות על בלונים. הוא שומע שם ומפוצץ את כל הבלונים שעליהם האות הזאת. הצבע של הבלון לא קשור לאות, כדי שיסתכל על הצורה. טעות לא מפוצצת את הבלון: היא אומרת את השם שלו, והשאלה חוזרת. במספרים, בסוף כל סבב סופרים יחד עד המספר. מתחילים ב־1 עד 5, ו־6 עד 10 נוספים כשהוא מוכן.</li>
       <li><b>מי מתחבא?</b>: הוא רואה אות ומנסה להגיד את השם שלה בקול, ורק אז לוחץ ושומע את התשובה. זה התרגול של השיום עצמו, וכדאי לשבת לידו כשהוא משחק בו. על שתי התשובות ("ידעתי" ו"עוד לא") מקבלים כוכב, כדי שלא יהיה כדאי לנחש. "עוד לא" מחזיר את האות לתרגול מהר יותר.</li>
       <li><b>מי שונה?</b>: כמה כרטיסים עם אותה אות ואחד שונה, והוא מחפש את השונה. זה תרגול של ההבחנה בין הצורות, בלי צורך לדעת את השם. בהתחלה האות השונה נראית אחרת לגמרי, ואחר כך היא אות דומה (ד מול ר, ב מול כ). אחרי התשובה הקול אומר את השמות של שתי האותיות. בכפתור 123 זה עם מספרים (6 מול 9).</li>
-      <li><b>זיכרון</b>: קלפים הפוכים, ומחפשים זוגות: כל אות והחבר שלה, או כל מספר והנקודות שלו. כל קלף שנפתח אומר את השם שלו. קלף של חבר אומר גם את שם האות, כך שהוא שומע איזו אות לחפש.</li>
+      <li><b>ציור באצבע</b>: אות גדולה (או מספר, בכפתור 123), והוא צובע אותה באצבע עד שהיא מתמלאת. בסוף הקול אומר את שם האות ואת החבר שלה. כתיבה ביד עוזרת לזכור את הצורה של האות.</li>
+      <li><b>השם שלי</b>: הוא בונה את השם שלו מאותיות. הקול שואל "איפה האות..." על האות הבאה, וכל אות שהוא בוחר אומרת את השם שלה. את השם כותבים למעלה, בחלק "השם שלו".</li>
       <li><b>בוא נספור</b>: הוא סופר חיות בלחיצה על כל אחת, והקול סופר איתו. אחר כך הוא בוחר את הספרה שאומרת כמה יש. זה מחבר בין כמות לבין הספרה שכותבים. המספרים עולים יחד עם המספרים של משחק הבלונים.</li>
+      <li><b>תשים בסל</b>: הוא שומע ורואה מספר, ומכניס לסל בדיוק כמה פירות. הקול סופר כל פרי שנכנס, ובסוף הוא לוחץ על הכפתור הירוק. זה הכיוון ההפוך מ"בוא נספור": לבנות כמות לפי מספר.</li>
     </ul>
     <p>אותיות שדומות זו לזו (ב/כ/פ, ד/ר, ה/ח/ת, ו/ז/י, ג/נ, ע/צ) לא מופיעות יחד בהתחלה. הן מוצגות זו מול זו רק אחרי שכל אחת מהן כבר מוכרת.</p>
+    <h3>השם שלו</h3>
+    <p class="small">אותיות השם נכנסות לתרגול ראשונות, ובמשחק "השם שלי" הוא בונה את השם. השם נשמר רק בדפדפן הזה ולא נשלח לשום מקום.</p>
+    <input id="kidName" class="nmin" type="text" inputmode="text" autocomplete="off" maxlength="12" dir="rtl" placeholder="למשל: יונתן" aria-label="השם של הילד">
     <h3>אותיות בתרגול</h3>
     <p class="small">לחצו על אות כדי להוסיף או להוריד אותה. הנקודות מראות כמה היא כבר מוכרת.</p>
     <div id="plist"></div>
@@ -441,9 +492,22 @@ const head = w => (w.match(/^.[֑-ׇ]*/) || [''])[0];
 const word = x => `<b>${head(x.animal)}</b>${x.animal.slice(head(x.animal).length)}`;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
+/* ---------- the child's name (kept only on this device) ---------- */
+const FINAL = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+const BYCH = Object.fromEntries(L.map(x => [x.ch, x.key]));
+const cleanName = v => String(v || '').replace(/[֑-ׇ]/g, '').replace(/[^א-ת]/g, '').slice(0, 12);
+// [{ch, key}]: ch as written (final forms kept), key of the letter that names it
+const nameLetters = () => [...S.kidName].map(ch => ({ ch, key: BYCH[FINAL[ch] || ch] })).filter(x => x.key);
+function setKidName(v) { S.kidName = cleanName(v); save(); paintNameArt(); }
+function paintNameArt() {
+  const a = $('#nameArt'); if (!a) return;
+  const ls = nameLetters().slice(0, 3);
+  a.innerHTML = (ls.length ? ls.map(x => x.ch) : ['שׁ', 'ם']).map((ch, i) => `<span class="chip ltr${i === 1 ? ' on' : ''}">${ch}</span>`).join('');
+}
+
 /* ---------- state ---------- */
 const fresh = () => ({ v: 1, active: ORDER.slice(0, 4), score: {}, earned: [], stars: 0, bar: 0, round: 0, auto: true, recent: [], later: [], intro: {},
-  nums: NORDER.slice(0, 5), nscore: {}, nrecent: [], nintro: {}, bkind: 'ltr', memKind: 'ltr', oddKind: 'ltr' });
+  nums: NORDER.slice(0, 5), nscore: {}, nrecent: [], nintro: {}, bkind: 'ltr', oddKind: 'ltr', traceKind: 'ltr', kidName: '' });
 let S = fresh();
 function load(snap) {
   let s = snap && snap.v === 1 ? snap : null;
@@ -453,7 +517,8 @@ function load(snap) {
   if (S.active.length < 2) S.active = ORDER.slice(0, 4);
   S.nums = S.nums.filter(k => NBY[k]);
   if (S.nums.length < 2) S.nums = NORDER.slice(0, 5);
-  for (const k of ['bkind', 'memKind', 'oddKind']) if (S[k] !== 'num') S[k] = 'ltr';
+  for (const k of ['bkind', 'oddKind', 'traceKind']) if (S[k] !== 'num') S[k] = 'ltr';
+  S.kidName = cleanName(S.kidName);
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 const sc = k => S.score[k] || 0;
@@ -545,7 +610,7 @@ function choicesFor(t) {
   for (const k of shuffle(ORDER.filter(k => !out.includes(k) && !twins.includes(k)))) if (out.length < n) out.push(k);
   return shuffle(out);
 }
-const nextLetter = () => ORDER.find(k => !S.active.includes(k));
+const nextLetter = () => nameLetters().map(x => x.key).find(k => !S.active.includes(k)) || ORDER.find(k => !S.active.includes(k));
 const ready = () => S.auto && S.active.length < ORDER.length
   && S.active.filter(k => sc(k) >= 3).length >= S.active.length - 1
   && !S.active.some(k => (S.intro[k] || 0) > 0);
@@ -574,6 +639,7 @@ function goHome() {
   show('home'); paintBar();
   $('#gotN').textContent = S.earned.length;
   $('#gotRow').textContent = S.earned.map(k => BY[k].emoji).join('');
+  paintNameArt();
 }
 function begin(m) {
   show(m); paintBar();
@@ -818,6 +884,7 @@ function paintParent() {
     return `<button class="pl${on ? ' on' : ''}" data-k="${x.key}" aria-pressed="${on}" aria-label="${x.name}"><span class="ltr">${x.ch}</span><span class="dots">${[0, 1, 2, 3, 4].map(i => `<i class="${i < nsc(x.key) ? 'f' : ''}"></i>`).join('')}</span></button>`;
   }).join('');
   $('#auto').checked = S.auto;
+  $('#kidName').value = S.kidName;
   disarm();
 }
 function openParent() { stop(); paintParent(); $('#parent').hidden = false; $('#ppClose').focus(); }
@@ -871,6 +938,7 @@ $('#plist').addEventListener('click', e => {
   save(); paintParent(); play(['n_' + k]);
 });
 $('#auto').addEventListener('change', e => { S.auto = e.target.checked; save(); });
+$('#kidName').addEventListener('input', e => setKidName(e.target.value));
 $('#playAll').addEventListener('click', () => play(ORDER.map(k => 'w_' + k)));
 $('#reset').addEventListener('click', () => {
   const b = $('#reset');
@@ -889,6 +957,7 @@ window.LZ = {
   D, L, BY, ORDER, NUMS, NBY, NORDER, GROUPS, NGROUPS, look, nlook, COLORS, PRAISE, STAR,
   $, $$, pick, shuffle, wpick, word, dots, reduced,
   play, stop, later, save, bump, nbump, sc, nsc, pickTarget, pickNum, afterRound, confetti, boing,
+  nameLetters, setKidName, FINAL,
 };
 
 /* ---------- boot ---------- */
@@ -899,7 +968,9 @@ else boot((window.claude && window.claude.hot && window.claude.hot.data) || {});
 }
 </script>
 <script src="games/odd.js"></script>
-<script src="games/memory.js"></script>
 <script src="games/count.js"></script>
+<script src="games/trace.js"></script>
+<script src="games/name.js"></script>
+<script src="games/basket.js"></script>
 </body>
 </html>
