@@ -19,7 +19,7 @@
 --card:light-dark(#fffaf0,#1b2548);--edge:light-dark(#e2cfa9,#0d1430);--ink:light-dark(#1e2a55,#f6f1e2);--soft:light-dark(#59627f,#b9c1de);
 --title:light-dark(#0f3567,#ffffff);--letter:light-dark(#1c2a72,#ffe6a0);
 --acc:light-dark(#ef6c00,#ffab4a);--gold:#ffc531;--ok:light-dark(#d9f5d4,#1f4d33);--okline:light-dark(#2fa84f,#59d987);
---m1:light-dark(#ffd84d,#6e5207);--m2:light-dark(#ffa585,#743022);--m3:light-dark(#a4df80,#2a5925);--m4:light-dark(#9fd8ff,#1d4f7a);--m5:light-dark(#cdb9ff,#3e2c72);--m6:light-dark(#ffbcdc,#6b2447);--m7:light-dark(#8fe3d6,#145349);--m8:light-dark(#dcef8e,#3f5414);--m9:light-dark(#f6d6a8,#5e3f1a);--mink:light-dark(#1e2a55,#fff6df);
+--m1:light-dark(#ffd84d,#6e5207);--m2:light-dark(#ffa585,#743022);--m3:light-dark(#a4df80,#2a5925);--m4:light-dark(#9fd8ff,#1d4f7a);--m5:light-dark(#cdb9ff,#3e2c72);--m6:light-dark(#ffbcdc,#6b2447);--m7:light-dark(#8fe3d6,#145349);--m8:light-dark(#dcef8e,#3f5414);--m9:light-dark(#f6d6a8,#5e3f1a);--m10:light-dark(#ffc07a,#6a3d0c);--mink:light-dark(#1e2a55,#fff6df);
 --inv:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--inv:1}}
 :root[data-theme=light]{color-scheme:light;--inv:0}
@@ -83,6 +83,8 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 .m7{background:var(--m7);--edge:light-dark(#4fc2b0,#0b332d)}
 .m8{background:var(--m8);--edge:light-dark(#a8c44f,#28360b)}
 .m9{background:var(--m9);--edge:light-dark(#d6a866,#3b270f)}
+.m10{background:var(--m10);--edge:light-dark(#e0954a,#3a2106)}
+.chip.emo{font-size:36px}
 .trl{font-size:88px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:3px var(--mink);paint-order:stroke}
 .art .fing{font-size:46px;margin-inline-start:-34px;margin-top:40px}
 .tiles .chip{width:50px;height:58px;font-size:34px}
@@ -302,6 +304,22 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
   #basket .again{min-height:68px;padding:6px 16px;font-size:22px}
   #basket .bottom{height:100px;padding-bottom:6px}
 }
+/* מה יוצא דופן? */
+#oddpic{height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,14px)}
+#oddpic .ask{flex:none;flex-wrap:wrap;justify-content:center}
+#oddpic #opField{position:relative;width:100%;flex:1 1 0px;min-height:90px;--ow:120px;--oh:150px;--og:12px}
+#oddpic #opGrid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:var(--og)}
+#oddpic .opc{width:var(--ow);height:var(--oh);aspect-ratio:auto;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:0;padding:calc(var(--ow) * .05) calc(var(--ow) * .04);border-radius:clamp(14px,calc(var(--ow) * .16),28px);transition:opacity .2s,transform .15s}
+#oddpic .opc .emo{font-size:calc(var(--ow) * .55);pointer-events:none}
+#oddpic .opc .ltr{font-size:calc(var(--ow) * .5);direction:ltr;pointer-events:none}
+#oddpic .opc .opn{font-family:inherit;font-weight:700;font-size:clamp(13px,calc(var(--ow) * .15),28px);line-height:1.1;text-align:center;color:var(--mink,var(--ink));pointer-events:none;max-width:100%;overflow-wrap:anywhere}
+#oddpic .opc.say{transform:translateY(-6px);box-shadow:0 10px 0 var(--edge),0 0 0 6px var(--acc),0 14px 24px rgb(10 30 60/.2)}
+#oddpic .opc.yes{background:var(--ok);--edge:var(--okline)}
+#oddpic .opc.grp{background:var(--m4)}
+#oddpic .opc.no{opacity:.55}
+#oddpic .opc.hint{box-shadow:0 6px 0 var(--edge),0 0 0 10px rgb(255 197 49/.85);animation:oddglow .8s ease-in-out infinite alternate}
+#oddpic #opWhy{flex:none;margin:0;width:100%;max-width:760px;height:2.9em;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(16px,2.4vw,24px);font-weight:700;line-height:1.4;color:var(--ink);overflow:hidden}
+@media (max-height:500px){#oddpic #opWhy{height:1.5em;font-size:15px;white-space:nowrap;text-overflow:ellipsis;display:block;line-height:1.5}}
 /* overlays */
 #pop,#parent{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgb(8 18 48/.55)}
 .pc{width:min(100%,520px);max-height:100%;overflow:auto;padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -393,6 +411,7 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
       <button class="btn mode m2" data-go="find"><span class="art"><svg class="spk" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="chip ltr">ש</span><span class="chip ltr on">ג</span><span class="chip ltr">ל</span></span><span>מְצָא אֶת הָאוֹת</span></button>
       <button class="btn mode m3" data-go="peek"><span class="art"><span class="mb"><span class="emo">🐵</span><svg viewBox="0 0 400 240"><use href="#bush"/></svg><span class="ltr">ק</span></span></span><span>מִי מִתְחַבֵּא?</span></button>
       <button class="btn mode m5" data-go="odd"><span class="art"><span class="chip ltr">ד</span><span class="chip ltr on">ר</span><span class="chip ltr">ד</span></span><span>מִי שׁוֹנֶה?</span></button>
+      <button class="btn mode m10" data-go="oddpic"><span class="art"><span class="chip emo">🐶</span><span class="chip emo on">🍌</span><span class="chip emo">🐱</span></span><span>יוֹצֵא דֹּפֶן</span></button>
       <button class="btn mode m6" data-go="trace"><span class="art"><span class="trl">ב</span><span class="emo fing">👆</span></span><span>צִיּוּר בָּאֶצְבַּע</span></button>
       <button class="btn mode m8" data-go="name"><span class="art tiles" id="nameArt"><span class="chip ltr">שׁ</span><span class="chip ltr on">ם</span></span><span>הַשֵּׁם שֶׁלִּי</span></button>
       <button class="btn mode m4" data-go="balloon"><span class="art"><span class="mbal" style="--c:#ff6b7d"><svg viewBox="0 0 100 130"><use href="#bln"/></svg><span class="ltr">א</span></span><span class="mbal" style="--c:#5ab8ff"><svg viewBox="0 0 100 130"><use href="#bln"/></svg><span class="ltr">3</span></span><span class="mbal" style="--c:#ffb02e"><svg viewBox="0 0 100 130"><use href="#bln"/></svg><span class="ltr">ב</span></span></span><span>בָּלוֹנִים</span></button>
@@ -428,6 +447,7 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
   </section>
 
   <section id="odd" hidden></section>
+  <section id="oddpic" hidden></section>
   <section id="count" hidden></section>
   <section id="trace" hidden></section>
   <section id="name" hidden></section>
@@ -447,6 +467,7 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
       <li><b>בלונים</b>: אותיות (או מספרים, בכפתור 123) מפוזרות על בלונים. הוא שומע שם ומפוצץ את כל הבלונים שעליהם האות הזאת. הצבע של הבלון לא קשור לאות, כדי שיסתכל על הצורה. טעות לא מפוצצת את הבלון: היא אומרת את השם שלו, והשאלה חוזרת. במספרים, בסוף כל סבב סופרים יחד עד המספר. מתחילים ב־1 עד 5, ו־6 עד 10 נוספים כשהוא מוכן.</li>
       <li><b>מי מתחבא?</b>: הוא רואה אות ומנסה להגיד את השם שלה בקול, ורק אז לוחץ ושומע את התשובה. זה התרגול של השיום עצמו, וכדאי לשבת לידו כשהוא משחק בו. על שתי התשובות ("ידעתי" ו"עוד לא") מקבלים כוכב, כדי שלא יהיה כדאי לנחש. "עוד לא" מחזיר את האות לתרגול מהר יותר.</li>
       <li><b>מי שונה?</b>: כמה כרטיסים עם אותה אות ואחד שונה, והוא מחפש את השונה. זה תרגול של ההבחנה בין הצורות, בלי צורך לדעת את השם. בהתחלה האות השונה נראית אחרת לגמרי, ואחר כך היא אות דומה (ד מול ר, ב מול כ). אחרי התשובה הקול אומר את השמות של שתי האותיות. בכפתור 123 זה עם מספרים (6 מול 9).</li>
+      <li><b>יוצא דופן</b>: ארבע תמונות, ואחת מהן לא שייכת לקבוצה. הקול אומר את השם של כל תמונה, והוא מחפש את היוצא דופן. אחרי התשובה הקול מסביר למה, למשל "המטוס עף בשמיים, וכל השאר נוסעים על הכביש". זה תרגול של חשיבה בקבוצות ושל אוצר מילים, ברמה של כיתה א. מתחילים בקבוצות פשוטות (חיות מול פירות), ממשיכים לקבוצות קרובות (אותיות מול מספרים, מה עף ומה נוסע), ובסוף מגיעים לתכונות ולצליל שבו מתחילה המילה.</li>
       <li><b>ציור באצבע</b>: אות גדולה (או מספר, בכפתור 123), והוא צובע אותה באצבע עד שהיא מתמלאת. בסוף הקול אומר את שם האות ואת החבר שלה. כתיבה ביד עוזרת לזכור את הצורה של האות.</li>
       <li><b>השם שלי</b>: הוא בונה את השם שלו מאותיות. הקול שואל "איפה האות..." על האות הבאה, וכל אות שהוא בוחר אומרת את השם שלה. את השם כותבים למעלה, בחלק "השם שלו".</li>
       <li><b>בוא נספור</b>: הוא סופר חיות בלחיצה על כל אחת, והקול סופר איתו. אחר כך הוא בוחר את הספרה שאומרת כמה יש. זה מחבר בין כמות לבין הספרה שכותבים. המספרים עולים יחד עם המספרים של משחק הבלונים.</li>
@@ -968,6 +989,7 @@ else boot((window.claude && window.claude.hot && window.claude.hot.data) || {});
 }
 </script>
 <script src="games/odd.js"></script>
+<script src="games/oddpic.js"></script>
 <script src="games/count.js"></script>
 <script src="games/trace.js"></script>
 <script src="games/name.js"></script>
