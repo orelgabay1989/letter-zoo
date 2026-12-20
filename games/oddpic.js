@@ -31,10 +31,12 @@ function pickPuzzle() {
   return LZ.pick(top.length && Math.random() < .6 ? top : pool);
 }
 
-function cardHTML(k) {
+// In a starting-letter row, the first letter of each name (with its niqqud) stands out.
+const firstLtr = n => esc(n).replace(/^([\u05D0-\u05EA][\u0591-\u05C7]*)/, '<b class="op1">$1</b>');
+function cardHTML(k, rule) {
   const it = D().items[k];
   const pic = it.g ? `<span class="ltr">${esc(it.e)}</span>` : `<span class="emo">${it.e}</span>`;
-  return `<button class="btn choice opc" data-k="${k}" aria-label="${esc(plain(it.n))}">${pic}<span class="opn">${esc(it.n)}</span></button>`;
+  return `<button class="btn choice opc" data-k="${k}" aria-label="${esc(plain(it.n))}">${pic}<span class="opn">${rule === 'first' ? firstLtr(it.n) : esc(it.n)}</span></button>`;
 }
 
 function round(first) {
@@ -42,7 +44,7 @@ function round(first) {
   prevId = pz.id;
   const keys = LZ.shuffle(pz.items.slice());
   const my = P = { pz, wrong: 0, lock: false };
-  $('#opGrid').innerHTML = keys.map(cardHTML).join('');
+  $('#opGrid').innerHTML = keys.map(k => cardHTML(k, pz.rule)).join('');
   $('#opWhy').textContent = '';
   layout();
   LZ.later(() => { if (P === my && !my.lock) narrate(); }, first ? 300 : 0);
@@ -56,7 +58,7 @@ function narrate() {
   const cards = $$('.opc');
   const step = i => {
     if (P !== my || my.lock) { clearSay(); return; }
-    if (i >= cards.length) { LZ.play(['p_oddpic']); return; }
+    if (i >= cards.length) { LZ.play([my.pz.rule === 'first' ? 'p_oddpicltr' : 'p_oddpic']); return; }
     const c = cards[i];
     c.classList.add('say');
     LZ.play(['o_' + c.dataset.k], () => { c.classList.remove('say'); step(i + 1); });

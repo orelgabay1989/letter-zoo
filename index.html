@@ -71,7 +71,7 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 #home{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,3.4vh,30px);padding-top:clamp(4px,2vh,22px)}
 .modes{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;width:100%;--per:2;--gap:22px}
 .modes>.mode{flex:0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per))}
-@media (min-width:760px){.modes{--per:3}}
+@media (min-width:760px) and (max-width:999px){.modes{--per:5;--gap:14px;gap:14px}.mode{padding:12px 6px;gap:8px;font-size:clamp(19px,2.6vw,24px)}.mode .art{zoom:.6}}
 @media (min-width:1000px){.modes{--per:5}.mode .art{zoom:.8}}
 .mode{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:clamp(160px,30vh,250px);padding:18px;color:var(--mink);font-size:clamp(23px,3vw,29px);font-weight:800}
 .m1{background:var(--m1);--edge:light-dark(#d4a51a,#3f2f04)}
@@ -96,6 +96,7 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 .mbal .ltr{position:absolute;inset:0 0 auto;top:15px;text-align:center;font-size:34px;color:#1c2a72}
 .mbal:nth-child(2){transform:translateY(-10px) rotate(4deg)}
 .art{display:flex;align-items:center;justify-content:center;gap:10px;height:100px}
+.art .emo{white-space:nowrap}
 .mini{position:relative;width:80px;height:80px;border-radius:18px;background:var(--card);display:grid;place-items:center;box-shadow:0 4px 0 rgb(0 0 0/.12)}
 .mini .ltr{font-size:46px}
 .mini .emo{position:absolute;bottom:4px;left:6px;font-size:24px}
@@ -313,6 +314,7 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 #oddpic .opc .emo{font-size:calc(var(--ow) * .55);pointer-events:none}
 #oddpic .opc .ltr{font-size:calc(var(--ow) * .5);direction:ltr;pointer-events:none}
 #oddpic .opc .opn{font-family:inherit;font-weight:700;font-size:clamp(13px,calc(var(--ow) * .15),28px);line-height:1.1;text-align:center;color:var(--mink,var(--ink));pointer-events:none;max-width:100%;overflow-wrap:anywhere}
+#oddpic .opc .opn .op1{font-weight:800;color:var(--acc);font-size:1.3em}
 #oddpic .opc.say{transform:translateY(-6px);box-shadow:0 10px 0 var(--edge),0 0 0 6px var(--acc),0 14px 24px rgb(10 30 60/.2)}
 #oddpic .opc.yes{background:var(--ok);--edge:var(--okline)}
 #oddpic .opc.grp{background:var(--m4)}
