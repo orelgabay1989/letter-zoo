@@ -642,9 +642,12 @@ for (const [name, p] of Object.entries(D.packs || {})) for (const id in p.at) PA
 function loadPack(name) {
   if (!packJobs[name]) packJobs[name] = (async () => {
     try {
-      const p = D.packs[name], r = await fetch('audio/' + name + '.mp3?v=' + p.v);
+      const p = D.packs[name], url = 'audio/' + name + '.mp3';
+      let r = await fetch(url + '?v=' + p.v).catch(() => null);
+      if (!r || !r.ok) r = await fetch(url);
       if (!r.ok) return;
-      const buf = await r.arrayBuffer();
+      const buf = await r.arrayBuffer(), size = Object.values(p.at).reduce((m, [o, n]) => Math.max(m, o + n), 0);
+      if (buf.byteLength !== size) return; // an old copy of the pack: use the single files instead
       for (const [id, [o, n]] of Object.entries(p.at)) if (!blobs[id]) blobs[id] = URL.createObjectURL(new Blob([buf.slice(o, o + n)], { type: 'audio/mpeg' }));
     } catch (e) {} finally { packDone[name] = true; }
   })();
