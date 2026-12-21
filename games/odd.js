@@ -32,18 +32,29 @@ function pickOdd(x, num, s) {
 }
 function round(first) {
   const num = kind() === 'num';
-  const x = num ? LZ.pickNum() : LZ.pickTarget();
-  const s = num ? LZ.nsc(x) : LZ.sc(x);
-  const n = Math.max(LZ.level() + 3, s <= 1 ? 4 : s <= 3 ? 5 : 6); // more cards at the older levels
-  const y = pickOdd(x, num, s);
-  O = { x, y, num, wrong: 0, lock: false };
+  const f = num || !LZ.finTurn ? null : LZ.finTurn(); // level 3 only: sometimes a final-letter round (no score change)
+  let x, y, s = 0;
+  if (f) {
+    // cards are the final glyph and its own regular letter; either one is the odd card
+    const fk = 'fin:' + f.k;
+    if (Math.random() < .5) { x = f.k; y = fk; } else { x = fk; y = f.k; }
+  } else {
+    x = num ? LZ.pickNum() : LZ.pickTarget();
+    s = num ? LZ.nsc(x) : LZ.sc(x);
+    y = pickOdd(x, num, s);
+  }
+  const lv = LZ.level(), n = [4, 5, 7][lv - 1] + (s <= 1 && !f ? 0 : 1); // card count by level, one more once the letter is known
+  O = { x, y, num, f, wrong: 0, lock: false };
   LZ.save(); paintKind();
   const BY = num ? LZ.NBY : LZ.BY;
+  const item = k => f && k === 'fin:' + f.k ? { ch: f.ch, name: BY[f.k].name + ' סופית' } : BY[k];
   const keys = LZ.shuffle(Array(n - 1).fill(x).concat(y));
-  $('#oddGrid').innerHTML = keys.map(k => `<button class="btn choice oc" data-k="${k}" aria-label="${BY[k].name}"><span class="ltr${BY[k].ch.length > 1 ? ' two' : ''}">${BY[k].ch}</span></button>`).join('');
+  $('#oddGrid').innerHTML = keys.map(k => { const it = item(k); return `<button class="btn choice oc" data-k="${k}" aria-label="${it.name}"><span class="ltr${it.ch.length > 1 ? ' two' : ''}">${it.ch}</span></button>`; }).join('');
   layout();
   LZ.later(() => { if (O && !O.lock) LZ.play(prompt()); }, 300);
 }
+// Clip that names a card: the final's own clip, else the regular name.
+const nm = k => O.f && k === 'fin:' + O.f.k ? O.f.say : 'n_' + k;
 // Pick the column count that gives the biggest square cards inside the field.
 function layout() {
   const f = $('#oddField'), g = $('#oddGrid');
@@ -68,15 +79,15 @@ function tap(b) {
     $$('.oc').forEach(c => c.classList.remove('hint'));
     const { x, y, num } = O;
     LZ.confetti(14);
-    LZ.play(['n_' + y], () => {
+    LZ.play([nm(y)], () => {
       $$('.oc').forEach(c => { if (c !== b) c.classList.add('lit'); });
-      LZ.play(['n_' + x], () => LZ.play([LZ.pick(LZ.PRAISE)], () => LZ.afterRound(round, num)));
+      LZ.play([nm(x)], () => LZ.play([LZ.pick(LZ.PRAISE)], () => LZ.afterRound(round, num)));
     });
   } else {
     O.wrong++;
     b.classList.remove('shake'); void b.offsetWidth; b.classList.add('no', 'shake');
-    if (O.wrong >= 2) { const c = $(`.oc[data-k="${O.y}"]`); if (c) c.classList.add('hint'); }
-    LZ.play(['n_' + O.x].concat(prompt()));
+    if (O.wrong >= (LZ.level() === 3 ? 3 : 2)) { const c = $(`.oc[data-k="${O.y}"]`); if (c) c.classList.add('hint'); }
+    LZ.play([nm(O.x)].concat(prompt()));
   }
 }
 LZ.register('odd', {

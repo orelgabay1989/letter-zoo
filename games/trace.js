@@ -14,11 +14,11 @@ function build() {
   probe = document.createElement('i'); probe.style.cssText = 'position:absolute;width:0;height:0;visibility:hidden;pointer-events:none'; sec.appendChild(probe);
   sec.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !sec.contains(b)) return;
-    if (b.dataset.again !== undefined) { if (T && !T.lock) LZ.play(['n_' + T.k]); return; }
+    if (b.dataset.again !== undefined) { if (T && !T.lock) LZ.play([T.say]); return; }
     if (b.dataset.erase !== undefined) { if (T && !T.lock) { clearInk(); } return; }
     if (b.dataset.kind) {
       if (T && T.lock) return;
-      if (b.dataset.kind === kind()) { if (T) LZ.play(['n_' + T.k]); return; }
+      if (b.dataset.kind === kind()) { if (T) LZ.play([T.say]); return; }
       LZ.S.traceKind = b.dataset.kind; LZ.save(); round(true);
     }
   });
@@ -36,18 +36,19 @@ function col(v) { probe.style.color = ''; probe.style.color = 'var(' + v + ')'; 
 
 function round(first) {
   const num = kind() === 'num';
-  const k = num ? LZ.pickNum() : LZ.pickTarget();
+  const f = num || !LZ.finTurn ? null : LZ.finTurn(); // level 3 letters: sometimes trace a final letter (no score change)
+  const k = f ? 'fin:' + f.k : num ? LZ.pickNum() : LZ.pickTarget();
   const BY = num ? LZ.NBY : LZ.BY;
   const my = ++epoch;
-  T = { k, num, ch: BY[k].ch, lock: false, pts: null, left: null, total: 0, W: 0, H: 0, size: 0, gh: 0, bw: 0, mr: 0, id: null, lx: 0, ly: 0, ready: false };
+  T = { k, num, f, say: f ? f.say : 'n_' + k, ch: f ? f.ch : BY[k].ch, lock: false, pts: null, left: null, total: 0, W: 0, H: 0, size: 0, gh: 0, bw: 0, mr: 0, id: null, lx: 0, ly: 0, ready: false };
   LZ.save(); paintKind();
-  $('.cue').textContent = num ? '' : (BY[k].emoji || '');
+  $('.cue').textContent = num || f || LZ.level() === 3 ? '' : (BY[k].emoji || ''); // no animal cue at 6-7
   const ink = $('.ink'), gl = $('.glyph');
   [ink, gl].forEach(c => { c.getContext('2d').setTransform(1, 0, 0, 1, 0, 0); c.getContext('2d').clearRect(0, 0, c.width, c.height); });
   if (!fontP) fontP = (document.fonts && document.fonts.load ? document.fonts.load('800 200px Rubik') : Promise.resolve()).catch(() => {});
   const t = T;
   fontP.then(() => { if (epoch === my && T === t) layout(true); });
-  LZ.later(() => { if (epoch === my && T && !T.lock) LZ.play((first ? [num ? 'p_tracenum' : 'p_trace'] : []).concat('n_' + k)); }, 300);
+  LZ.later(() => { if (epoch === my && T && !T.lock) LZ.play((first ? [num ? 'p_tracenum' : 'p_trace'] : []).concat(T.say)); }, 300);
 }
 
 function fontStr(size) { return `800 ${size}px Rubik, "Arial Hebrew", sans-serif`; }
@@ -154,10 +155,10 @@ function seg(x0, y0, x1, y1) {
 function win() {
   if (!T || T.lock) return;
   T.lock = true; T.id = null;
-  const my = epoch, { k, num } = T;
+  const my = epoch, { k, num, f } = T;
   clearInk(); T.lock = true; paintGlyph(true);
   LZ.confetti(18);
-  LZ.play([(num ? 'n_' : 'w_') + k, LZ.pick(LZ.PRAISE)]);
+  LZ.play((f ? [f.say, LZ.pick(f.words).c] : [(num ? 'n_' : 'w_') + k]).concat(LZ.pick(LZ.PRAISE)));
   LZ.later(() => { if (epoch === my) LZ.afterRound(round, num); }, num ? 3600 : 5200);
 }
 

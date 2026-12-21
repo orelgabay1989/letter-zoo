@@ -22,13 +22,15 @@
     const key = pickNum(), N = NORDER.indexOf(key) + 1;
     let emo; do emo = pick(EMO); while (emo === lastEmo && EMO.length > 1);
     lastEmo = emo;
-    const n = Math.min(12, N + (nsc(key) <= 1 ? 2 : 3 + (Math.random() < .5 ? 1 : 0)));
-    C = { key, N, n, emo, order: [], wrong: 0, ending: false, rnd: Array.from({ length: 64 }, Math.random), jx: Array.from({ length: n }, () => Math.random() * 2 - 1), jy: Array.from({ length: n }, () => Math.random() * 2 - 1) };
+    const hard = LZ.level() === 3; // level 3: 4-5 spare fruit, no voice counting, no number said after the first round
+    const n = hard ? Math.min(15, N + 4 + (Math.random() < .5 ? 1 : 0)) : Math.min(12, N + (nsc(key) <= 1 ? 2 : 3 + (Math.random() < .5 ? 1 : 0)));
+    C = { key, N, n, emo, hard, order: [], wrong: 0, ending: false, rnd: Array.from({ length: 64 }, Math.random), jx: Array.from({ length: n }, () => Math.random() * 2 - 1), jy: Array.from({ length: n }, () => Math.random() * 2 - 1) };
     const d = root.querySelector('.dg');
     d.querySelector('.ltr').textContent = NBY[key].ch; d.setAttribute('aria-label', NBY[key].name);
     const h = root.querySelector('.hintd'); h.hidden = true; h.innerHTML = '';
     render();
-    later(() => play(first ? ['b_' + key, 'p_basketgo'] : ['b_' + key]), 300);
+    if (!hard || first) later(() => play(first ? ['b_' + key, 'p_basketgo'] : ['b_' + key]), 300);
+    else later(() => LZ.boing(d), 300); // no voice: the digit bounces so he looks at it
   }
 
   const fruit = (i, cls) => `<button class="fr ${cls}" data-i="${i}" aria-label="פרי"><span class="emo">${C.emo}</span></button>`;
@@ -78,10 +80,10 @@
     if (C.ending) return;
     const i = +f.dataset.i;
     if (f.classList.contains('pf')) {
-      C.order.push(i); render(i); play(['k_n' + C.order.length]);
+      C.order.push(i); render(i); if (!C.hard) play(['k_n' + C.order.length]);
     } else {
       C.order = C.order.filter(x => x !== i); render();
-      if (C.order.length > 0) play(['k_n' + C.order.length]);
+      if (C.order.length > 0 && !C.hard) play(['k_n' + C.order.length]);
     }
   }
 
@@ -91,7 +93,7 @@
     if (cnt === C.N) return win();
     if (cnt > 0) {
       C.wrong++; if (C.wrong === 1) nbump(C.key, -1);
-      if (C.wrong >= 2) { const h = root.querySelector('.hintd'); if (h.hidden) { h.innerHTML = `<div class="cnt">${LZ.dots(C.N)}</div>`; h.hidden = false; layout(); } }
+      if (C.wrong >= (C.hard ? 3 : 2)) { const h = root.querySelector('.hintd'); if (h.hidden) { h.innerHTML = `<div class="cnt">${LZ.dots(C.N)}</div>`; h.hidden = false; layout(); } }
     }
     anim(root.querySelector('.chk'), 'shake');
     play([cnt < C.N ? 'p_needmore' : 'p_toomany']);

@@ -60,16 +60,19 @@
     if (C.phase !== 'count' || C.ending) return;
     if (a.classList.contains('done')) { anim(a, 'wig'); return; }
     C.cnt++;
-    a.classList.add('done'); a.querySelector('.bd').textContent = C.cnt;
-    a.setAttribute('aria-label', 'חיה ' + C.cnt);
+    const hard = LZ.level() === 3; // level 3: he counts alone, so a check mark instead of the number and no voice
+    a.classList.add('done'); a.querySelector('.bd').textContent = hard ? '✓' : C.cnt;
+    a.setAttribute('aria-label', hard ? 'חיה' : 'חיה ' + C.cnt);
     if (!reduced.matches) anim(a, 'hop');
-    play(['k_n' + C.cnt]);
+    if (!hard) play(['k_n' + C.cnt]);
     if (C.cnt === C.n) { C.phase = 'wait'; const c = C; later(() => { if (C === c) showCards(); }, 1300); }
   }
 
   function showCards() {
     const N = C.n, vals = [];
-    if (nsc(C.key) >= 3) [N - 1, N + 1, N - 2, N + 2].forEach(v => { if (v >= 1 && v <= 10 && vals.length < 2) vals.push(v); });
+    if (LZ.level() === 3) { // 4 cards: the 3 wrong ones are the nearest numbers to N
+      for (let d = 1; d <= 9 && vals.length < 3; d++) [N - d, N + d].forEach(v => { if (v >= 1 && v <= 10 && vals.length < 3) vals.push(v); });
+    } else if (nsc(C.key) >= 3) [N - 1, N + 1, N - 2, N + 2].forEach(v => { if (v >= 1 && v <= 10 && vals.length < 2) vals.push(v); });
     else shuffle([...Array(10).keys()].map(i => i + 1).filter(v => v !== N)).slice(0, 2).forEach(v => vals.push(v));
     const cards = root.querySelector('.cards');
     cards.innerHTML = shuffle([N, ...vals]).map(v => `<button class="btn ac" data-v="${v}" aria-label="${NBY['n' + v].name}"><span class="ltr">${NBY['n' + v].ch}</span></button>`).join('');
@@ -86,7 +89,7 @@
     if (v === C.n) return win(c);
     if (!c.classList.contains('no')) { C.wrong++; if (C.wrong === 1) nbump(C.key, -1); }
     c.classList.add('no'); anim(c, 'shake');
-    if (C.wrong >= 2) { const r = root.querySelector('.ac[data-v="' + C.n + '"]'); if (r) r.classList.add('hint'); }
+    if (C.wrong >= (LZ.level() === 3 ? 3 : 2)) { const r = root.querySelector('.ac[data-v="' + C.n + '"]'); if (r) r.classList.add('hint'); }
     play(['n_n' + v, 'q_' + C.key]);
   }
 
