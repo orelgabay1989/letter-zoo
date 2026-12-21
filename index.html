@@ -152,6 +152,11 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 #find,#peek{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.6vh,26px);padding-top:clamp(2px,1.5vh,16px)}
 .ask{display:flex;align-items:center;gap:14px}
 .parrot{font-size:clamp(60px,11vw,88px)}
+/* find, first-letter round: the word's picture, then (after the right tap) the word itself with its first letter marked */
+#find .ask.pic .parrot{display:flex;align-items:center;gap:12px;line-height:1.2}
+#find .ask .fw{font:800 clamp(40px,7vw,60px)/1.2 Rubik,"Arial Hebrew",Arial,sans-serif;color:var(--ink)}
+#find .ask .fw b{color:var(--acc)}
+#find .ask.done .again{display:none}
 .again{display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:8px 24px;font-size:26px;font-weight:800}
 .again svg{width:36px;height:36px}
 #choices{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,3vw,30px);padding-top:clamp(36px,7vh,70px)}
@@ -539,12 +544,12 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
     <ul class="small">
       <li><b>עד 5</b>: רק האותיות והמספרים שברשימות למטה. מתחילים בארבע אותיות ובמספרים 1 עד 5, ואות או מספר חדשים נוספים רק כשהקודמים כבר מוכרים. מעט אפשרויות לבחירה. ב"יוצא דופן" רק השורות הקלות. ב"בנה מילה" מילים קצרות, והאותיות של המילה מופיעות חלש בתוך המשבצות כדי להעתיק אותן.</li>
       <li><b>5-6</b>: לפחות האותיות א׳ עד כ׳ (ועוד אותיות שהוספתם), המספרים 1 עד 10, ויותר אפשרויות. ב"יוצא דופן" בעיקר שורות בינוניות. ב"בנה מילה" הקול אומר כל אות שצריך, אבל היא לא כתובה במשבצת.</li>
-      <li><b>6-7 (כיתה א)</b>: כל 22 האותיות, ובערך סבב אחד מכל חמישה עם אות סופית (ך ם ן ף ץ), שמופיעה ליד האות הרגילה שלה וליד אותיות שדומות לה. הרבה יותר אפשרויות לבחירה, ואם יש לאות אות שדומה לה (ב מול כ, ד מול ר), היא תמיד ביניהן. האות הנכונה מהבהבת רק אחרי שלוש טעויות. ב"ציור באצבע" אין חיה שעוזרת לזהות את האות. ב"בוא נספור" הקול לא סופר איתו, והוא בוחר מבין ארבע ספרות קרובות. ב"תשים בסל" הקול לא אומר את המספר ולא סופר את הפירות: הוא קורא את הספרה וסופר לבד (לחיצה על הספרה משמיעה אותה). ב"יוצא דופן" בעיקר השורות הקשות. ב"בנה מילה" הוא רק שומע את המילה וכותב אותה לבד, כולל אותיות סופיות.</li>
+      <li><b>6-7 (כיתה א)</b>: כל 22 האותיות, ובערך סבב אחד מכל חמישה עם אות סופית (ך ם ן ף ץ), שמופיעה ליד האות הרגילה שלה וליד אותיות שדומות לה. הרבה יותר אפשרויות לבחירה, ואם יש לאות אות שדומה לה (ב מול כ, ד מול ר), היא תמיד ביניהן. האות הנכונה מהבהבת רק אחרי שלוש טעויות. ב"מצא את האות" בערך שליש מהסבבים הם "באיזו אות מתחילה המילה?": הוא רואה תמונה, שומע את המילה, ומחפש את האות הראשונה שלה. ב"ציור באצבע" אין חיה שעוזרת לזהות את האות. ב"בוא נספור" הקול לא סופר איתו, והוא בוחר מבין ארבע ספרות קרובות. ב"תשים בסל" הקול לא אומר את המספר ולא סופר את הפירות: הוא קורא את הספרה וסופר לבד (לחיצה על הספרה משמיעה אותה). ב"יוצא דופן" בעיקר השורות הקשות. ב"בנה מילה" הוא רק שומע את המילה וכותב אותה לבד, כולל אותיות סופיות.</li>
     </ul>
     <p class="small">כל רמה נשארת שונה גם כשהוא כבר מכיר את האותיות: ההצלחה מוסיפה קושי בתוך הרמה, אבל לא מגיעה לרמה שמעליה.</p>
     <ul>
       <li><b>חברים</b>: לוח כל האותיות. לחיצה משמיעה את שם האות ואת החבר שלה. זה גם המקום לבדוק שהקול נשמע טוב.</li>
-      <li><b>מצא את האות</b>: הוא שומע שם של אות ובוחר אותה. טעות לא נענשת: האות שנלחצה אומרת את השם שלה, והשאלה חוזרת. אחרי שתי טעויות (בגיל 6-7 שלוש) האות הנכונה מהבהבת.</li>
+      <li><b>מצא את האות</b>: הוא שומע שם של אות ובוחר אותה. טעות לא נענשת: האות שנלחצה אומרת את השם שלה, והשאלה חוזרת. אחרי שתי טעויות (בגיל 6-7 שלוש) האות הנכונה מהבהבת. בגיל 6-7 חלק מהסבבים שונים: הוא רואה תמונה ושומע מילה (למשל 🌴 "דקל"), ומחפש באיזו אות היא מתחילה. אותיות שנשמעות אותו דבר בתחילת מילה (א/ה/ע, ט/ת, כ/ק/ח, ב/ו, ס/ש) לא מופיעות יחד בסבב כזה, כך שיש תמיד רק תשובה נכונה אחת. אחרי התשובה הנכונה המילה נכתבת, והאות הראשונה שלה צבועה. הסבבים האלה, כמו סבבי האותיות הסופיות, לא משנים את הנקודות שמראות כמה כל אות מוכרת.</li>
       <li><b>בלונים</b>: אותיות (או מספרים, בכפתור 123) מפוזרות על בלונים. הוא שומע שם ומפוצץ את כל הבלונים שעליהם האות הזאת. הצבע של הבלון לא קשור לאות, כדי שיסתכל על הצורה. טעות לא מפוצצת את הבלון: היא אומרת את השם שלו, והשאלה חוזרת. במספרים, בסוף כל סבב סופרים יחד עד המספר. מתחילים ב־1 עד 5, ו־6 עד 10 נוספים כשהוא מוכן.</li>
       <li><b>מי מתחבא?</b>: הוא רואה אות ומנסה להגיד את השם שלה בקול, ורק אז לוחץ ושומע את התשובה. זה התרגול של השיום עצמו, וכדאי לשבת לידו כשהוא משחק בו. על שתי התשובות ("ידעתי" ו"עוד לא") מקבלים כוכב, כדי שלא יהיה כדאי לנחש. "עוד לא" מחזיר את האות לתרגול מהר יותר.</li>
       <li><b>מי שונה?</b>: כמה כרטיסים עם אותה אות ואחד שונה, והוא מחפש את השונה. זה תרגול של ההבחנה בין הצורות, בלי צורך לדעת את השם. בהתחלה האות השונה נראית אחרת לגמרי, ואחר כך היא אות דומה (ד מול ר, ב מול כ). אחרי התשובה הקול אומר את השמות של שתי האותיות. בכפתור 123 זה עם מספרים (6 מול 9).</li>
@@ -654,6 +659,35 @@ let finP = .25, finPrev = false;
 // At 6-7 about one round in four (never two in a row) is a final-letter round: returns a FINS entry, otherwise null.
 // Final-letter rounds earn the star but do not move any letter's score.
 function finTurn() { const go = LV() >= 3 && (finP >= 1 || !finPrev) && Math.random() < finP; finPrev = go; return go ? pick(FINS) : null; }
+// First-letter rounds (6-7, in "find"): a picture, its word is heard, and he taps the letter the word starts with.
+// Letters that sound the same at the start of a word never share a round: א/ה/ע, ט/ת, כ/ק/ח, ב/ו, ס/ש.
+const SOUND = [['alef', 'he', 'ayin'], ['tet', 'tav'], ['kaf', 'kuf', 'het'], ['bet', 'vav'], ['samech', 'shin']];
+const soundsLike = k => [...new Set(SOUND.filter(g => g.includes(k)).flat())].filter(x => x !== k);
+// letter key -> words that start with it and whose first sound is clear ({k, e, n, w, c})
+const START = {};
+for (const w of D.words || []) {
+  const k = BYCH[w.w[0]], m = (w.n.match(/^.[\u0591-\u05C7]*/) || [''])[0];
+  if (!k || w.w === BY[k].plain || w.e === BY[k].emoji) continue; // its own zoo animal: he would match the picture, not the sound
+  if (m.includes('\u05C2')) continue; // שׂ sounds like ס
+  if (['bet', 'kaf', 'pe'].includes(k) && !m.includes('\u05BC')) continue; // ב כ פ without a dagesh sound like ו ח f
+  (START[k] = START[k] || []).push(w);
+}
+let startP = .4, startPrev = null;
+const startSeen = [];
+// At 6-7 about 4 in 10 of the other rounds: returns {k, w}, otherwise null. Weaker letters come up more; no score changes.
+function startTurn() {
+  if (LV() < 3 || !(Math.random() < startP)) return null;
+  let ks = Object.keys(START).filter(k => k !== startPrev && !(F && F.t === k));
+  if (!ks.length) ks = Object.keys(START);
+  const k = wpick(ks, ks.map(k => 6 - sc(k)));
+  let ws = START[k].filter(w => !startSeen.includes(w.k));
+  if (!ws.length) ws = START[k];
+  const w = pick(ws);
+  startPrev = k; startSeen.push(w.k); if (startSeen.length > 40) startSeen.shift();
+  return { k, w };
+}
+// the word with its first letter (and its niqqud) marked
+const markFirst = n => n.replace(/^([\u05D0-\u05EA][\u0591-\u05C7]*)/, '<b>$1</b>');
 
 /* ---------- voice: one <audio> element, unlocked by the first tap ---------- */
 const voice = $('#voice');
@@ -747,17 +781,18 @@ function pickNum() {
   S.nrecent = S.nrecent.concat(k).slice(-3);
   return k;
 }
-function choicesFor(t) {
+function choicesFor(t, avoid = []) {
   // the level sets the card count and when look-alikes join; mastery only moves inside that range
+  // avoid: letters that may not be on the cards (first-letter rounds: the ones that sound like t)
   const s = sc(t), lv = LV(), n = [[2, 3], [3, 4], [5, 6]][lv - 1][s <= 1 ? 0 : 1], twins = look(t);
-  const known = [...new Set(act().concat(S.earned))].filter(k => k !== t);
+  const known = [...new Set(act().concat(S.earned))].filter(k => k !== t && !avoid.includes(k));
   const out = [t];
   // look-alikes: 1 at 5 (s>=3) and 5-6 (s>=1); at 6-7 always, up to 2
   const tw = s >= [3, 1, 0][lv - 1] ? shuffle(twins.filter(k => known.includes(k))).slice(0, lv >= 3 ? 2 : 1) : [];
   for (const k of tw) if (out.length < n) out.push(k);
   for (const k of shuffle(known.filter(k => !twins.includes(k)))) if (out.length < n) out.push(k);
-  for (const k of shuffle(ORDER.filter(k => !out.includes(k) && !twins.includes(k)))) if (out.length < n) out.push(k);
-  for (const k of shuffle(ORDER.filter(k => !out.includes(k)))) if (out.length < n) out.push(k);
+  for (const k of shuffle(ORDER.filter(k => !out.includes(k) && !twins.includes(k) && !avoid.includes(k)))) if (out.length < n) out.push(k);
+  for (const k of shuffle(ORDER.filter(k => !out.includes(k) && !avoid.includes(k)))) if (out.length < n) out.push(k);
   return shuffle(out);
 }
 // Final-letter rounds: the name of a final ("כָּף סוֹפִית"), taken from its "זֹאת ... ." clip text.
@@ -839,16 +874,22 @@ function meet(k) {
 
 /* find: hear a name, tap the letter */
 let F = null;
-const askF = () => F.fin ? F.fin.ask : 'q_' + F.t;
+// the question of this round, as clips: a letter's name, a final's name, or "which letter does ... start with?" + the word
+const askF = () => F.fin ? [F.fin.ask] : F.st ? ['p_first', F.w.c] : ['q_' + F.t];
 function findRound(first) {
-  const f = finTurn(); // a final-letter round (6-7 only): touches no score, recent list or intro
-  const t = f ? 'fin:' + f.k : pickTarget(), w = f && pick(f.words);
-  F = { t, fin: f, w, wrong: 0, lock: false }; save();
-  $('#choices').innerHTML = (f ? finChoices(f) : choicesFor(t)).map(k => k.startsWith('fin:')
+  // 6-7 only: a final-letter round, or a first-letter round; neither touches a score, the recent list or intro
+  const f = finTurn(), st = f ? null : startTurn();
+  const t = f ? 'fin:' + f.k : st ? st.k : pickTarget(), w = f ? pick(f.words) : st ? st.w : null;
+  F = { t, fin: f, st: !!st, w, wrong: 0, lock: false }; save();
+  // in a first-letter round the word's picture takes the parrot's place
+  const ask = $('#find .ask');
+  ask.classList.toggle('pic', !!st); ask.classList.remove('done');
+  $('#find .parrot').textContent = st ? w.e : '🦜';
+  $('#choices').innerHTML = (f ? finChoices(f) : choicesFor(t, st ? soundsLike(t) : [])).map(k => k.startsWith('fin:')
     ? `<button class="btn choice" data-k="${k}" aria-label="${finName(f)}"><span class="ltr">${f.ch}</span><span class="pop emo">${w.e}</span></button>`
-    : `<button class="btn choice" data-k="${k}" aria-label="${BY[k].name}"><span class="ltr">${BY[k].ch}</span><span class="pop emo">${BY[k].emoji}</span></button>`).join('');
+    : `<button class="btn choice" data-k="${k}" aria-label="${BY[k].name}"><span class="ltr">${BY[k].ch}</span><span class="pop emo">${st && k === t ? w.e : BY[k].emoji}</span></button>`).join('');
   fitChoices();
-  later(() => play(first ? ['p_find', askF()] : [askF()]), 300);
+  later(() => play(first && !st ? ['p_find', ...askF()] : askF()), 300);
 }
 // Find: the biggest 5:6 cards whose rows all fit under the "again" button, in even rows (no scrolling, even on a sideways phone).
 function fitChoices() {
@@ -868,14 +909,16 @@ function choose(btn) {
   if (k === F.t) {
     F.lock = true; btn.classList.add('yes');
     $$('#choices .choice').forEach(b => { if (b !== btn) b.classList.add('fade'); });
-    if (!F.fin) bump(k, F.wrong ? 0 : 1);
+    if (!F.fin && !F.st) bump(k, F.wrong ? 0 : 1);
     confetti(16);
-    play(F.fin ? [pick(PRAISE), F.fin.say, F.w.c] : [pick(PRAISE), 'w_' + k], () => afterRound(findRound));
+    // a first-letter round ends by showing the word written, its first letter marked: "כֶּלֶב ... זֹאת כָּף."
+    if (F.st) { $('#find .parrot').innerHTML = `${F.w.e}<span class="fw">${markFirst(F.w.n)}</span>`; $('#find .ask').classList.add('done'); }
+    play(F.fin ? [pick(PRAISE), F.fin.say, F.w.c] : F.st ? [pick(PRAISE), F.w.c, 'n_' + k] : [pick(PRAISE), 'w_' + k], () => afterRound(findRound));
   } else {
-    if (!btn.classList.contains('no')) { F.wrong++; if (F.wrong === 1 && !F.fin) bump(F.t, -1); }
+    if (!btn.classList.contains('no')) { F.wrong++; if (F.wrong === 1 && !F.fin && !F.st) bump(F.t, -1); }
     btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('no', 'shake');
     if (F.wrong >= (LV() >= 3 ? 3 : 2)) { const c = $(`#choices .choice[data-k="${F.t}"]`); if (c) c.classList.add('hint'); } // hint after 3 wrong taps at 6-7, else 2
-    play([k.startsWith('fin:') ? F.fin.say : 'n_' + k, askF()]);
+    play([k.startsWith('fin:') ? F.fin.say : 'n_' + k, ...askF()]);
   }
 }
 
@@ -1102,7 +1145,7 @@ $$('#home .lvl button').forEach(b => b.addEventListener('click', () => { S.level
 $('#grid').addEventListener('click', e => { const b = e.target.closest('.tile'); if (b) meet(b.dataset.k); });
 $('#stage').addEventListener('click', () => { if (meetK) meet(meetK); else play(['p_meet']); });
 $('#choices').addEventListener('click', e => { const b = e.target.closest('.choice'); if (b) choose(b); });
-$('#againFind').addEventListener('click', () => { if (F && !F.lock) play([askF()]); });
+$('#againFind').addEventListener('click', () => { if (F && !F.lock) play(askF()); });
 $('#againPeek').addEventListener('click', () => { if (!P || P.done) return; if (P.open) play(peekClips(), knewAsk); else play(['p_which']); });
 $('#peekbox').addEventListener('click', reveal);
 $$('[data-knew]').forEach(b => b.addEventListener('click', () => knew(b.dataset.knew === '1')));
@@ -1160,6 +1203,7 @@ window.LZ = {
   nameLetters, setKidName, FINAL, sound, SOUNDS,
   level: LV, inPlay: act, numsInPlay: numsIn, keyOf: ch => BYCH[FINAL[ch] || ch],
   FINS, finTurn, get finP() { return finP; }, set finP(v) { finP = v; finPrev = false; }, // finP: chance of a final-letter round at 6-7 (tests set 1 or 0)
+  START, soundsLike, get startP() { return startP; }, set startP(v) { startP = v; }, // startP: chance of a first-letter round in find at 6-7
 };
 
 /* ---------- boot ---------- */
