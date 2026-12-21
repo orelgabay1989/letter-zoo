@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>גן החיות של האותיות</title>
-<meta name="claude:search" content="משחק לימוד אותיות בעברית לילדים צעירים: כל אות מא׳ ועד ת׳ גרה עם חבר שהשם שלו מתחיל בה, וכל לחיצה על אות משמיעה את שמה בקול. תשעה משחקים: לוח החברים, מצא את האות ששמעת, מי מתחבא – רואים אות ומנסים להגיד את שמה, מי שונה – מוצאים את האות או המספר השונים בין דומים, בלונים – מפוצצים את כל הבלונים עם האות או המספר ששומעים, ציור באצבע – צובעים אות או מספר, השם שלי – בונים את השם מאותיות, בוא נספור – סופרים חיות ובוחרים את הספרה, ותשים בסל – מכניסים לסל כמה פירות שהמספר אומר. נוף מאויר של גבעות ושמיים עם כרטיסים גדולים לאצבעות קטנות. A Hebrew alphabet and numbers 1-10 game with spoken names, like talking alef-bet flashcards, a balloon pop, finger tracing, a name builder and counting games.">
+<meta name="claude:search" content="משחק לימוד אותיות בעברית לילדים צעירים: כל אות מא׳ ועד ת׳ גרה עם חבר שהשם שלו מתחיל בה, וכל לחיצה על אות משמיעה את שמה בקול. אחד עשר משחקים בשלוש לשוניות (אותיות, מילים, מספרים) ובשלוש רמות לפי גיל (עד 5, 5-6, 6-7): לוח החברים, מצא את האות ששמעת, מי מתחבא – רואים אות ומנסים להגיד את שמה, מי שונה – מוצאים את האות או המספר השונים בין דומים, בלונים – מפוצצים את כל הבלונים עם האות או המספר ששומעים, ציור באצבע – צובעים אות או מספר, השם שלי – בונים את השם מאותיות, בנה מילה – רואים תמונה (למשל סבא) ובונים את המילה מאותיות, מתוך יותר ממאתיים מילים, יוצא דופן – מוצאים את התמונה שלא שייכת, בוא נספור – סופרים חיות ובוחרים את הספרה, ותשים בסל – מכניסים לסל כמה פירות שהמספר אומר. נוף מאויר של גבעות ושמיים עם כרטיסים גדולים לאצבעות קטנות. A Hebrew alphabet and numbers 1-10 game with spoken names, like talking alef-bet flashcards, a balloon pop, finger tracing, a name builder, a picture-word spelling game, an odd-one-out picture game and counting games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
 --card:light-dark(#fffaf0,#1b2548);--edge:light-dark(#e2cfa9,#0d1430);--ink:light-dark(#1e2a55,#f6f1e2);--soft:light-dark(#59627f,#b9c1de);
 --title:light-dark(#0f3567,#ffffff);--letter:light-dark(#1c2a72,#ffe6a0);
 --acc:light-dark(#ef6c00,#ffab4a);--gold:#ffc531;--ok:light-dark(#d9f5d4,#1f4d33);--okline:light-dark(#2fa84f,#59d987);
---m1:light-dark(#ffd84d,#6e5207);--m2:light-dark(#ffa585,#743022);--m3:light-dark(#a4df80,#2a5925);--m4:light-dark(#9fd8ff,#1d4f7a);--m5:light-dark(#cdb9ff,#3e2c72);--m6:light-dark(#ffbcdc,#6b2447);--m7:light-dark(#8fe3d6,#145349);--m8:light-dark(#dcef8e,#3f5414);--m9:light-dark(#f6d6a8,#5e3f1a);--m10:light-dark(#ffc07a,#6a3d0c);--mink:light-dark(#1e2a55,#fff6df);
+--m1:light-dark(#ffd84d,#6e5207);--m2:light-dark(#ffa585,#743022);--m3:light-dark(#a4df80,#2a5925);--m4:light-dark(#9fd8ff,#1d4f7a);--m5:light-dark(#cdb9ff,#3e2c72);--m6:light-dark(#ffbcdc,#6b2447);--m7:light-dark(#8fe3d6,#145349);--m8:light-dark(#dcef8e,#3f5414);--m9:light-dark(#f6d6a8,#5e3f1a);--m10:light-dark(#ffc07a,#6a3d0c);--m11:light-dark(#b9c8ff,#26346e);--mink:light-dark(#1e2a55,#fff6df);
 --inv:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--inv:1}}
 :root[data-theme=light]{color-scheme:light;--inv:0}
@@ -69,10 +69,20 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 
 /* home */
 #home{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,3.4vh,30px);padding-top:clamp(4px,2vh,22px)}
+/* home: game tabs and the age level */
+.hrow{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.tabs{display:flex;gap:12px;justify-content:center;width:100%;max-width:760px}
+.tab{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;padding:6px 10px;font-size:clamp(18px,2.6vw,25px);font-weight:800;border-radius:20px}
+.tab .ti{font-weight:800;font-size:1.05em;direction:ltr}
+.tab[aria-selected=true]{background:var(--acc);color:#fff;--edge:light-dark(#b45200,#8a4a00)}
+.lvl{display:inline-flex;flex:none;align-items:center;gap:2px;padding:4px;border-radius:999px;box-shadow:0 4px 0 var(--edge)}
+.lvl>span{padding:0 8px 0 6px;font-size:16px;font-weight:700;color:var(--soft)}
+.lvl button{border:0;background:none;white-space:nowrap;min-height:40px;padding:4px 16px;border-radius:999px;font-size:17px;font-weight:800;color:var(--ink)}
+.lvl button[aria-checked=true]{background:var(--title);color:var(--card)}
 .modes{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;width:100%;--per:2;--gap:22px}
 .modes>.mode{flex:0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per))}
-@media (min-width:760px) and (max-width:999px){.modes{--per:5;--gap:14px;gap:14px}.mode{padding:12px 6px;gap:8px;font-size:clamp(19px,2.6vw,24px)}.mode .art{zoom:.6}}
-@media (min-width:1000px){.modes{--per:5}.mode .art{zoom:.8}}
+@media (min-width:760px){.modes{--per:3}.modes>.mode{min-height:clamp(140px,19vh,230px)}.mode .art{zoom:.8}}
+@media (min-width:1000px){.hrow{flex-direction:row;justify-content:center;gap:18px}}
 .mode{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:clamp(160px,30vh,250px);padding:18px;color:var(--mink);font-size:clamp(23px,3vw,29px);font-weight:800}
 .m1{background:var(--m1);--edge:light-dark(#d4a51a,#3f2f04)}
 .m2{background:var(--m2);--edge:light-dark(#e07a57,#45190f)}
@@ -84,6 +94,8 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 .m8{background:var(--m8);--edge:light-dark(#a8c44f,#28360b)}
 .m9{background:var(--m9);--edge:light-dark(#d6a866,#3b270f)}
 .m10{background:var(--m10);--edge:light-dark(#e0954a,#3a2106)}
+.m11{background:var(--m11);--edge:light-dark(#7f93e0,#141c40)}
+.spl .emo{font-size:58px}
 .chip.emo{font-size:36px}
 .trl{font-size:88px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:3px var(--mink);paint-order:stroke}
 .art .fing{font-size:46px;margin-inline-start:-34px;margin-top:40px}
@@ -108,8 +120,8 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 .mb svg{position:absolute;inset:auto 0 0 0;width:150px;height:80px}
 .mb .emo{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-size:52px}
 .mb .ltr{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:38px;background:var(--card);border:4px solid var(--wood);border-radius:12px;padding:2px 12px}
-@media (max-width:560px){#home{gap:10px}#home h1{font-size:28px}.modes{--gap:10px;gap:10px}.mode{min-height:104px;gap:4px;padding:8px 6px;font-size:19px}.art{zoom:.52}.got{padding:8px 14px;font-size:16px}#gotRow{font-size:24px}}
-@media (max-height:500px) and (min-width:640px){.modes{--per:5;--gap:14px;gap:14px}.mode{min-height:108px;gap:4px;padding:8px;font-size:20px}.art{zoom:.58}#home h1{font-size:30px}#home{gap:10px}}
+@media (max-width:560px){#home{gap:12px}#home h1{font-size:28px}.hrow{gap:10px}.tabs{gap:8px}.tab{min-height:54px;font-size:18px;gap:5px;padding:4px 6px}.modes{--gap:12px;gap:12px}.modes>.mode:last-child:nth-child(odd){flex-basis:100%}.mode{min-height:clamp(116px,17vh,156px);gap:6px;padding:8px 6px;font-size:20px}.art{zoom:.6}.got{padding:8px 14px;font-size:16px}#gotRow{font-size:24px}}
+@media (max-height:500px) and (min-width:640px){#home{gap:10px;padding-top:0}#home h1{display:none}.hrow{flex-direction:row;justify-content:center;gap:16px}.tabs{width:auto;flex:0 1 520px}.tab{min-height:50px}.modes{--per:6;--gap:12px;gap:12px}.modes>.mode{min-height:118px}.mode{min-height:118px;gap:4px;padding:8px 4px;font-size:18px}.art,.mode .art{zoom:.5}.got{padding:6px 14px;font-size:15px}#gotRow{font-size:22px}}
 .got{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;padding:14px 22px;font-size:18px}
 .got b{color:var(--acc);font-size:24px}
 #gotRow{font-size:30px;letter-spacing:4px}
@@ -322,6 +334,36 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 #oddpic .opc.hint{box-shadow:0 6px 0 var(--edge),0 0 0 10px rgb(255 197 49/.85);animation:oddglow .8s ease-in-out infinite alternate}
 #oddpic #opWhy{flex:none;margin:0;width:100%;max-width:760px;height:2.9em;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(16px,2.4vw,24px);font-weight:700;line-height:1.4;color:var(--ink);overflow:hidden}
 @media (max-height:500px){#oddpic #opWhy{height:1.5em;font-size:15px;white-space:nowrap;text-overflow:ellipsis;display:block;line-height:1.5}}
+/* בנה מילה (spell) */
+#spell{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,14px)}
+#spell[hidden]{display:none}
+#spell .ask{flex-wrap:wrap;justify-content:center}
+#spell .ask[hidden]{display:none}
+#spell #spBody{position:relative;width:100%;flex:1 1 0px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--gap,12px);--pic:120px;--cap:36px;--ss:64px;--sg:6px;--ts:90px;--tg:12px}
+#spell #spBody.wide{flex-direction:row;gap:var(--gap,12px)}
+#spell #spPic{flex:none;width:var(--pic);display:flex;flex-direction:column;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#spell #spPic .emo{display:block;height:var(--pic);font-size:calc(var(--pic) * .8);line-height:var(--pic);text-align:center}
+#spell .spcap{height:var(--cap);line-height:var(--cap);font-size:var(--capfs,24px);font-weight:800;color:var(--title);white-space:nowrap;opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s;direction:rtl}
+#spell #spBody.done .spcap{opacity:1;transform:none}
+#spell #spWork{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--mid,12px);min-width:0}
+#spell #spSlots{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sg);direction:rtl}
+#spell .ss{position:relative;width:var(--ss);height:var(--ss);flex:none;border-radius:clamp(8px,calc(var(--ss) * .2),20px);background:var(--card);border:3px dashed var(--edge);display:grid;place-items:center;box-sizing:border-box}
+#spell .ss .ltr{font-size:calc(var(--ss) * .66);line-height:1;opacity:0;direction:ltr}
+#spell .ss.faint .ltr{opacity:.2}
+#spell .ss.cur{border-style:solid;border-color:var(--acc);box-shadow:0 0 0 4px rgb(255 197 49/.7);animation:spPulse 1s ease-in-out infinite alternate}
+#spell .ss.full{border-style:solid;border-color:var(--okline);background:var(--ok)}
+#spell .ss.full .ltr{opacity:1}
+#spell .ss.lit{background:var(--ok);border-color:var(--okline);box-shadow:0 0 0 4px var(--gold)}
+#spell .ss.lit .ltr{opacity:1}
+@keyframes spPulse{to{box-shadow:0 0 0 8px rgb(255 197 49/.3)}}
+#spell #spTiles{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:var(--tg);direction:rtl}
+#spell .st{width:var(--ts);height:var(--ts);aspect-ratio:auto;flex:none;display:grid;place-items:center;padding:0;border-radius:clamp(16px,calc(var(--ts) * .16),28px)}
+#spell .st .ltr{font-size:calc(var(--ts) * .64);direction:ltr;pointer-events:none}
+#spell .st.gone{visibility:hidden;pointer-events:none}
+#spell .st.hint{box-shadow:0 6px 0 var(--edge),0 0 0 10px rgb(255 197 49/.85);animation:spGlow .8s ease-in-out infinite alternate}
+@keyframes spGlow{to{box-shadow:0 6px 0 var(--edge),0 0 0 15px rgb(255 197 49/.4)}}
+#spell .spmsg{margin:auto;font-size:24px;font-weight:700;text-align:center}
+
 /* overlays */
 #pop,#parent{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgb(8 18 48/.55)}
 .pc{width:min(100%,520px);max-height:100%;overflow:auto;padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -408,17 +450,33 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 
   <section id="home" hidden>
     <h1>גן החיות של האותיות</h1>
-    <div class="modes">
+    <div class="hrow">
+      <div class="tabs" role="tablist" aria-label="סוג המשחקים">
+        <button class="btn tab" role="tab" data-tab="ltr"><span class="ti">אב</span>אוֹתִיּוֹת</button>
+        <button class="btn tab" role="tab" data-tab="words"><span class="ti emo">🧩</span>מִלִּים</button>
+        <button class="btn tab" role="tab" data-tab="num"><span class="ti">12</span>מִסְפָּרִים</button>
+      </div>
+      <div class="card lvl" role="radiogroup" aria-label="רמה לפי גיל"><span>גִּיל:</span><button role="radio" data-lv="1">עַד 5</button><button role="radio" data-lv="2">5-6</button><button role="radio" data-lv="3">6-7</button></div>
+    </div>
+    <div class="modes" data-tab="ltr">
       <button class="btn mode m1" data-go="meet"><span class="art"><span class="mini"><span class="ltr">א</span><span class="emo">🦁</span></span><span class="mini"><span class="ltr">ב</span><span class="emo">🦆</span></span></span><span>חֲבֵרִים</span></button>
       <button class="btn mode m2" data-go="find"><span class="art"><svg class="spk" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="chip ltr">ש</span><span class="chip ltr on">ג</span><span class="chip ltr">ל</span></span><span>מְצָא אֶת הָאוֹת</span></button>
       <button class="btn mode m3" data-go="peek"><span class="art"><span class="mb"><span class="emo">🐵</span><svg viewBox="0 0 400 240"><use href="#bush"/></svg><span class="ltr">ק</span></span></span><span>מִי מִתְחַבֵּא?</span></button>
-      <button class="btn mode m5" data-go="odd"><span class="art"><span class="chip ltr">ד</span><span class="chip ltr on">ר</span><span class="chip ltr">ד</span></span><span>מִי שׁוֹנֶה?</span></button>
-      <button class="btn mode m10" data-go="oddpic"><span class="art"><span class="chip emo">🐶</span><span class="chip emo on">🍌</span><span class="chip emo">🐱</span></span><span>יוֹצֵא דֹּפֶן</span></button>
-      <button class="btn mode m6" data-go="trace"><span class="art"><span class="trl">ב</span><span class="emo fing">👆</span></span><span>צִיּוּר בָּאֶצְבַּע</span></button>
+      <button class="btn mode m5" data-go="odd" data-kind="ltr"><span class="art"><span class="chip ltr">ד</span><span class="chip ltr on">ר</span><span class="chip ltr">ד</span></span><span>מִי שׁוֹנֶה?</span></button>
+      <button class="btn mode m4" data-go="balloon" data-kind="ltr"><span class="art"><span class="mbal" style="--c:#ff6b7d"><svg viewBox="0 0 100 130"><use href="#bln"/></svg><span class="ltr">א</span></span><span class="mbal" style="--c:#5ab8ff"><svg viewBox="0 0 100 130"><use href="#bln"/></svg><span class="ltr">3</span></span><span class="mbal" style="--c:#ffb02e"><svg viewBox="0 0 100 130"><use href="#bln"/></svg><span class="ltr">ב</span></span></span><span>בָּלוֹנִים</span></button>
+      <button class="btn mode m6" data-go="trace" data-kind="ltr"><span class="art"><span class="trl">ב</span><span class="emo fing">👆</span></span><span>צִיּוּר בָּאֶצְבַּע</span></button>
+    </div>
+    <div class="modes" data-tab="words" hidden>
+      <button class="btn mode m11" data-go="spell"><span class="art spl"><span class="emo">👴</span><span class="chip ltr">ס</span><span class="chip ltr on">ב</span><span class="chip ltr">א</span></span><span>בְּנֵה מִלָּה</span></button>
       <button class="btn mode m8" data-go="name"><span class="art tiles" id="nameArt"><span class="chip ltr">שׁ</span><span class="chip ltr on">ם</span></span><span>הַשֵּׁם שֶׁלִּי</span></button>
-      <button class="btn mode m4" data-go="balloon"><span class="art"><span class="mbal" style="--c:#ff6b7d"><svg viewBox="0 0 100 130"><use href="#bln"/></svg><span class="ltr">א</span></span><span class="mbal" style="--c:#5ab8ff"><svg viewBox="0 0 100 130"><use href="#bln"/></svg><span class="ltr">3</span></span><span class="mbal" style="--c:#ffb02e"><svg viewBox="0 0 100 130"><use href="#bln"/></svg><span class="ltr">ב</span></span></span><span>בָּלוֹנִים</span></button>
+      <button class="btn mode m10" data-go="oddpic"><span class="art"><span class="chip emo">🐶</span><span class="chip emo on">🍌</span><span class="chip emo">🐱</span></span><span>יוֹצֵא דֹּפֶן</span></button>
+    </div>
+    <div class="modes" data-tab="num" hidden>
       <button class="btn mode m7" data-go="count"><span class="art chicks"><span class="emo">🐥<b>1</b></span><span class="emo">🐥<b>2</b></span><span class="emo">🐥<b>3</b></span></span><span>בּוֹא נִסְפֹּר</span></button>
       <button class="btn mode m9" data-go="basket"><span class="art"><span class="bsk"><span class="emo">🧺</span><span class="chip ltr">3</span></span><span class="emo" style="font-size:40px">🍎🍎🍎</span></span><span>תָּשִׂים בַּסַּל</span></button>
+      <button class="btn mode m4" data-go="balloon" data-kind="num"><span class="art"><span class="mbal" style="--c:#ff6b7d"><svg viewBox="0 0 100 130"><use href="#bln"/></svg><span class="ltr">1</span></span><span class="mbal" style="--c:#5ab8ff"><svg viewBox="0 0 100 130"><use href="#bln"/></svg><span class="ltr">5</span></span><span class="mbal" style="--c:#ffb02e"><svg viewBox="0 0 100 130"><use href="#bln"/></svg><span class="ltr">3</span></span></span><span>בָּלוֹנִים</span></button>
+      <button class="btn mode m5" data-go="odd" data-kind="num"><span class="art"><span class="chip ltr">6</span><span class="chip ltr on">9</span><span class="chip ltr">6</span></span><span>מִי שׁוֹנֶה?</span></button>
+      <button class="btn mode m6" data-go="trace" data-kind="num"><span class="art"><span class="trl">3</span><span class="emo fing">👆</span></span><span>צִיּוּר בָּאֶצְבַּע</span></button>
     </div>
     <div class="card got"><span>חברים שלמדת: <b id="gotN">0</b> מתוך 22</span><span id="gotRow" class="emo"></span></div>
   </section>
@@ -453,6 +511,7 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
   <section id="count" hidden></section>
   <section id="trace" hidden></section>
   <section id="name" hidden></section>
+  <section id="spell" hidden></section>
   <section id="basket" hidden></section>
 </main>
 </div>
@@ -462,16 +521,24 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
 <div id="parent" hidden>
   <div class="card pp" role="dialog" aria-modal="true" aria-labelledby="ppT">
     <div class="pphead"><h2 id="ppT">להורים</h2><button class="btn pbtn" id="ppClose">סגירה</button></div>
-    <p>כל אות גרה עם חבר שהשם שלו מתחיל בה, וכל לחיצה על אות משמיעה את השם שלה. המשחק מתחיל בארבע אותיות, ומוסיף אות חדשה רק כשהקודמות כבר מוכרות. ההתקדמות נמדדת לפי הצלחה בניסיון הראשון במשחקים "מצא את האות", "בלונים", "בוא נספור" ו"תשים בסל".</p>
+    <p>כל אות גרה עם חבר שהשם שלו מתחיל בה, וכל לחיצה על אות משמיעה את השם שלה. ההתקדמות נמדדת לפי הצלחה בניסיון הראשון במשחקים "מצא את האות", "בלונים", "בוא נספור" ו"תשים בסל".</p>
+    <h3>רמה לפי גיל</h3>
+    <p class="small">את הרמה בוחרים במסך הראשי, ליד הכפתורים "אותיות", "מילים" ו"מספרים". היא משפיעה על כל המשחקים.</p>
+    <ul class="small">
+      <li><b>עד 5</b>: רק האותיות והמספרים שברשימות למטה. מתחילים בארבע אותיות ובמספרים 1 עד 5, ואות או מספר חדשים נוספים רק כשהקודמים כבר מוכרים. מעט אפשרויות לבחירה. ב"יוצא דופן" רק השורות הקלות. ב"בנה מילה" מילים קצרות, והאותיות של המילה מופיעות חלש בתוך המשבצות כדי להעתיק אותן.</li>
+      <li><b>5-6</b>: לפחות האותיות א׳ עד כ׳ (ועוד אותיות שהוספתם), המספרים 1 עד 10, ויותר אפשרויות. ב"יוצא דופן" בעיקר שורות בינוניות. ב"בנה מילה" הקול אומר כל אות שצריך, אבל היא לא כתובה במשבצת.</li>
+      <li><b>6-7 (כיתה א)</b>: כל 22 האותיות, ואותיות שדומות זו לזו כבר מההתחלה. ב"יוצא דופן" בעיקר השורות הקשות. ב"בנה מילה" הוא רק שומע את המילה וכותב אותה לבד, כולל אותיות סופיות.</li>
+    </ul>
     <ul>
       <li><b>חברים</b>: לוח כל האותיות. לחיצה משמיעה את שם האות ואת החבר שלה. זה גם המקום לבדוק שהקול נשמע טוב.</li>
       <li><b>מצא את האות</b>: הוא שומע שם של אות ובוחר אותה. טעות לא נענשת: האות שנלחצה אומרת את השם שלה, והשאלה חוזרת. אחרי שתי טעויות האות הנכונה מהבהבת.</li>
       <li><b>בלונים</b>: אותיות (או מספרים, בכפתור 123) מפוזרות על בלונים. הוא שומע שם ומפוצץ את כל הבלונים שעליהם האות הזאת. הצבע של הבלון לא קשור לאות, כדי שיסתכל על הצורה. טעות לא מפוצצת את הבלון: היא אומרת את השם שלו, והשאלה חוזרת. במספרים, בסוף כל סבב סופרים יחד עד המספר. מתחילים ב־1 עד 5, ו־6 עד 10 נוספים כשהוא מוכן.</li>
       <li><b>מי מתחבא?</b>: הוא רואה אות ומנסה להגיד את השם שלה בקול, ורק אז לוחץ ושומע את התשובה. זה התרגול של השיום עצמו, וכדאי לשבת לידו כשהוא משחק בו. על שתי התשובות ("ידעתי" ו"עוד לא") מקבלים כוכב, כדי שלא יהיה כדאי לנחש. "עוד לא" מחזיר את האות לתרגול מהר יותר.</li>
       <li><b>מי שונה?</b>: כמה כרטיסים עם אותה אות ואחד שונה, והוא מחפש את השונה. זה תרגול של ההבחנה בין הצורות, בלי צורך לדעת את השם. בהתחלה האות השונה נראית אחרת לגמרי, ואחר כך היא אות דומה (ד מול ר, ב מול כ). אחרי התשובה הקול אומר את השמות של שתי האותיות. בכפתור 123 זה עם מספרים (6 מול 9).</li>
-      <li><b>יוצא דופן</b>: ארבע תמונות, ואחת מהן לא שייכת לקבוצה. הקול אומר את השם של כל תמונה, והוא מחפש את היוצא דופן. אחרי התשובה הקול מסביר למה, למשל "המטוס עף בשמיים, וכל השאר נוסעים על הכביש". זה תרגול של חשיבה בקבוצות ושל אוצר מילים, ברמה של כיתה א. מתחילים בקבוצות פשוטות (חיות מול פירות), ממשיכים לקבוצות קרובות (אותיות מול מספרים, מה עף ומה נוסע), ובסוף מגיעים לתכונות ולצליל שבו מתחילה המילה.</li>
+      <li><b>יוצא דופן</b>: ארבע תמונות, ואחת מהן לא שייכת לקבוצה. הקול אומר את השם של כל תמונה, והוא מחפש את היוצא דופן. אחרי התשובה הקול מסביר למה, למשל "המטוס עף בשמיים, וכל השאר נוסעים על הכביש". זה תרגול של חשיבה בקבוצות ושל אוצר מילים. יש 80 שורות בשלוש דרגות, והרמה שבוחרים קובעת אילו מהן מופיעות: עד 5 – קבוצות פשוטות (חיות מול פירות); 5-6 – קבוצות קרובות (אותיות מול מספרים, מטוס בין מכוניות); 6-7 – תכונות (מה עף, מה חם) והצליל שבו מתחילה המילה.</li>
       <li><b>ציור באצבע</b>: אות גדולה (או מספר, בכפתור 123), והוא צובע אותה באצבע עד שהיא מתמלאת. בסוף הקול אומר את שם האות ואת החבר שלה. כתיבה ביד עוזרת לזכור את הצורה של האות.</li>
       <li><b>השם שלי</b>: הוא בונה את השם שלו מאותיות. הקול שואל "איפה האות..." על האות הבאה, וכל אות שהוא בוחר אומרת את השם שלה. את השם כותבים למעלה, בחלק "השם שלו".</li>
+      <li><b>בנה מילה</b>: הוא רואה תמונה (למשל 👴) ושומע את המילה ("סבא"), ובונה אותה מאותיות, מימין לשמאל. כל אות שהוא בוחר אומרת את השם שלה. בסוף המילה נכתבת עם ניקוד מתחת לתמונה. יש יותר ממאתיים מילים, מסודרות לפי גיל: עד 5 (מילים קצרות בלי אותיות סופיות), 5-6, ו־6-7 (כולל אותיות סופיות ואותיות שנשמעות אותו דבר, כמו ת/ט). בין האותיות הנוספות שמופיעות אין אף פעם אות שנשמעת כמו אות במילה, כדי שלא יהיה מלכוד.</li>
       <li><b>בוא נספור</b>: הוא סופר חיות בלחיצה על כל אחת, והקול סופר איתו. אחר כך הוא בוחר את הספרה שאומרת כמה יש. זה מחבר בין כמות לבין הספרה שכותבים. המספרים עולים יחד עם המספרים של משחק הבלונים.</li>
       <li><b>תשים בסל</b>: הוא שומע ורואה מספר, ומכניס לסל בדיוק כמה פירות. הקול סופר כל פרי שנכנס, ובסוף הוא לוחץ על הכפתור הירוק. זה הכיוון ההפוך מ"בוא נספור": לבנות כמות לפי מספר.</li>
     </ul>
@@ -480,7 +547,7 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0;color:var(--title)
     <p class="small">אותיות השם נכנסות לתרגול ראשונות, ובמשחק "השם שלי" הוא בונה את השם. השם נשמר רק בדפדפן הזה ולא נשלח לשום מקום.</p>
     <input id="kidName" class="nmin" type="text" inputmode="text" autocomplete="off" maxlength="12" dir="rtl" placeholder="למשל: יונתן" aria-label="השם של הילד">
     <h3>אותיות בתרגול</h3>
-    <p class="small">לחצו על אות כדי להוסיף או להוריד אותה. הנקודות מראות כמה היא כבר מוכרת.</p>
+    <p class="small">לחצו על אות כדי להוסיף או להוריד אותה. הנקודות מראות כמה היא כבר מוכרת. ברמה "עד 5" משחקים רק באותיות האלה, וברמות הגבוהות נוספות עוד אותיות.</p>
     <div id="plist"></div>
     <h3>מספרים בתרגול</h3>
     <div id="nlist"></div>
@@ -502,6 +569,9 @@ const look = k => [...new Set(GROUPS.filter(g => g.includes(k)).flat())].filter(
 const NUMS = D.numbers || [], NORDER = NUMS.map(x => x.key), NBY = Object.fromEntries(NUMS.map(x => [x.key, x]));
 const NGROUPS = [['n6','n9'],['n1','n7']];
 const nlook = k => [...new Set(NGROUPS.filter(g => g.includes(k)).flat())].filter(x => x !== k);
+// letters that sound alike: the word game never offers one of these as a wrong tile
+const SOUNDS = [['alef','ayin'],['tet','tav'],['kaf','het'],['kaf','kuf'],['samech','shin'],['bet','vav']];
+const sound = k => [...new Set(SOUNDS.filter(g => g.includes(k)).flat())].filter(x => x !== k);
 const COLORS = ['#ff6b7d','#ffb02e','#7ad36b','#5ab8ff','#c39bff','#ff8fd0','#3fd1c0','#ffd84d'];
 const BLN = '<svg viewBox="0 0 100 130" aria-hidden="true"><use href="#bln"/></svg>';
 const $ = s => document.querySelector(s);
@@ -530,7 +600,7 @@ function paintNameArt() {
 
 /* ---------- state ---------- */
 const fresh = () => ({ v: 1, active: ORDER.slice(0, 4), score: {}, earned: [], stars: 0, bar: 0, round: 0, auto: true, recent: [], later: [], intro: {},
-  nums: NORDER.slice(0, 5), nscore: {}, nrecent: [], nintro: {}, bkind: 'ltr', oddKind: 'ltr', traceKind: 'ltr', kidName: '' });
+  nums: NORDER.slice(0, 5), nscore: {}, nrecent: [], nintro: {}, bkind: 'ltr', oddKind: 'ltr', traceKind: 'ltr', kidName: '', level: 2, homeTab: 'ltr' });
 let S = fresh();
 function load(snap) {
   let s = snap && snap.v === 1 ? snap : null;
@@ -542,6 +612,8 @@ function load(snap) {
   if (S.nums.length < 2) S.nums = NORDER.slice(0, 5);
   for (const k of ['bkind', 'oddKind', 'traceKind']) if (S[k] !== 'num') S[k] = 'ltr';
   S.kidName = cleanName(S.kidName);
+  if (![1, 2, 3].includes(S.level)) S.level = 2;
+  if (!['ltr', 'words', 'num'].includes(S.homeTab)) S.homeTab = 'ltr';
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 const sc = k => S.score[k] || 0;
@@ -553,15 +625,39 @@ function bump(k, d) {
   save();
 }
 
+/* ---------- level (age band), chosen on the home screen ---------- */
+const LV = () => S.level === 1 || S.level === 3 ? S.level : 2;
+// Letters in play: the parent's list, widened by the level (5-6: at least alef..kaf; 6-7: all 22).
+// The level never changes the parent's own list (S.active).
+const act = () => LV() >= 3 ? ORDER.slice() : LV() === 2 ? [...new Set(S.active.concat(ORDER.slice(0, 11)))] : S.active;
+// Numbers in play: the parent's list at the youngest level, 1-10 above it.
+const numsIn = () => LV() >= 2 ? NORDER.slice() : S.nums;
+
 /* ---------- voice: one <audio> element, unlocked by the first tap ---------- */
 const voice = $('#voice');
 const blobs = {};
+/* audio packs: many clips in one file (made by build.mjs); each is cut out again by its offset */
+const PACK_OF = {}, packJobs = {}, packDone = {};
+for (const [name, p] of Object.entries(D.packs || {})) for (const id in p.at) PACK_OF[id] = name;
+function loadPack(name) {
+  if (!packJobs[name]) packJobs[name] = (async () => {
+    try {
+      const p = D.packs[name], r = await fetch('audio/' + name + '.mp3?v=' + p.v);
+      if (!r.ok) return;
+      const buf = await r.arrayBuffer();
+      for (const [id, [o, n]] of Object.entries(p.at)) if (!blobs[id]) blobs[id] = URL.createObjectURL(new Blob([buf.slice(o, o + n)], { type: 'audio/mpeg' }));
+    } catch (e) {} finally { packDone[name] = true; }
+  })();
+  return packJobs[name];
+}
 let tok = 0, queue = [], qDone = null, heVoice = null;
 function play(ids, done) { stop(); const t = tok; queue = [].concat(ids); qDone = done || null; step(t); }
 function step(t) {
   if (t !== tok) return;
   if (!queue.length) { const d = qDone; qDone = null; if (d) d(); return; }
   const id = queue.shift();
+  const pk = !blobs[id] && PACK_OF[id];
+  if (pk && !packDone[pk]) { loadPack(pk).then(() => { if (t === tok) { queue.unshift(id); step(t); } }); return; }
   let moved = false, fell = false;
   const go = () => { if (moved || t !== tok) return; moved = true; setTimeout(() => step(t), 170); };
   const fb = () => { if (fell || t !== tok) return; fell = true; speak(id, go); };
@@ -591,7 +687,8 @@ if (window.speechSynthesis) { findVoice(); speechSynthesis.onvoiceschanged = fin
 let fetched = false;
 async function prefetch() {
   if (fetched) return; fetched = true;
-  const ids = Object.keys(D.texts); let i = 0;
+  Object.keys(D.packs || {}).forEach(loadPack);
+  const ids = Object.keys(D.texts).filter(id => !PACK_OF[id]); let i = 0;
   const work = async () => { while (i < ids.length) { const id = ids[i++]; try { const r = await fetch('audio/' + id + '.mp3'); if (r.ok) blobs[id] = URL.createObjectURL(await r.blob()); } catch (e) {} } };
   await Promise.all([0, 1, 2, 3, 4, 5].map(work));
 }
@@ -600,12 +697,13 @@ async function prefetch() {
 function remember(k) { S.recent = S.recent.concat(k).slice(-3); return k; }
 function pickTarget() {
   S.round++;
-  const due = S.later.find(x => x.at <= S.round && S.active.includes(x.k));
+  const A = act();
+  const due = S.later.find(x => x.at <= S.round && A.includes(x.k));
   if (due) { S.later = S.later.filter(x => x !== due); return remember(due.k); }
-  S.later = S.later.filter(x => S.active.includes(x.k));
-  const skip = S.recent.slice(S.active.length > 3 ? -2 : -1);
-  let pool = S.active.filter(k => !skip.includes(k));
-  if (!pool.length) pool = S.active.slice();
+  S.later = S.later.filter(x => A.includes(x.k));
+  const skip = S.recent.slice(A.length > 3 ? -2 : -1);
+  let pool = A.filter(k => !skip.includes(k));
+  if (!pool.length) pool = A.slice();
   const k = wpick(pool, pool.map(k => (6 - sc(k)) ** 2 * ((S.intro[k] || 0) > 0 ? 3 : 1)));
   if (S.intro[k]) S.intro[k]--;
   return remember(k);
@@ -616,29 +714,30 @@ function wpick(pool, w) {
   return pool[i];
 }
 function pickNum() {
-  const skip = S.nrecent.slice(S.nums.length > 3 ? -2 : -1);
-  let pool = S.nums.filter(k => !skip.includes(k));
-  if (!pool.length) pool = S.nums.slice();
+  const NS = numsIn(), skip = S.nrecent.slice(NS.length > 3 ? -2 : -1);
+  let pool = NS.filter(k => !skip.includes(k));
+  if (!pool.length) pool = NS.slice();
   const k = wpick(pool, pool.map(k => (6 - nsc(k)) ** 2 * ((S.nintro[k] || 0) > 0 ? 3 : 1)));
   if (S.nintro[k]) S.nintro[k]--;
   S.nrecent = S.nrecent.concat(k).slice(-3);
   return k;
 }
 function choicesFor(t) {
-  const s = sc(t), n = s <= 1 ? 2 : s <= 3 ? 3 : 4, twins = look(t);
-  const known = [...new Set(S.active.concat(S.earned))].filter(k => k !== t);
+  // more choices, and look-alikes sooner, at the older levels
+  const s = sc(t), lv = LV(), n = Math.max(lv + 1, s <= 1 ? 2 : s <= 3 ? 3 : 4), twins = look(t);
+  const known = [...new Set(act().concat(S.earned))].filter(k => k !== t);
   const out = [t];
-  if (s >= 3) { const tw = shuffle(known.filter(k => twins.includes(k)))[0]; if (tw) out.push(tw); }
+  if (s >= (lv >= 3 ? 1 : 3)) { const tw = shuffle(known.filter(k => twins.includes(k)))[0]; if (tw) out.push(tw); }
   for (const k of shuffle(known.filter(k => !twins.includes(k)))) if (out.length < n) out.push(k);
   for (const k of shuffle(ORDER.filter(k => !out.includes(k) && !twins.includes(k)))) if (out.length < n) out.push(k);
   return shuffle(out);
 }
-const nextLetter = () => nameLetters().map(x => x.key).find(k => !S.active.includes(k)) || ORDER.find(k => !S.active.includes(k));
-const ready = () => S.auto && S.active.length < ORDER.length
-  && S.active.filter(k => sc(k) >= 3).length >= S.active.length - 1
-  && !S.active.some(k => (S.intro[k] || 0) > 0);
+const nextLetter = () => { const A = act(); return nameLetters().map(x => x.key).find(k => !A.includes(k)) || ORDER.find(k => !A.includes(k)); };
+const ready = () => { const A = act(); return S.auto && A.length < ORDER.length
+  && A.filter(k => sc(k) >= 3).length >= A.length - 1
+  && !A.some(k => (S.intro[k] || 0) > 0); };
 const nextNum = () => NORDER.find(k => !S.nums.includes(k));
-const numReady = () => S.auto && S.nums.length < NORDER.length
+const numReady = () => S.auto && LV() === 1 && S.nums.length < NORDER.length
   && S.nums.filter(k => nsc(k) >= 3).length >= S.nums.length - 1
   && !S.nums.some(k => (S.nintro[k] || 0) > 0);
 const dots = n => Array.from({ length: n }, (_, i) => `<i style="--t:${(i * .87).toFixed(2)}s"></i>`).join('');
@@ -662,7 +761,13 @@ function goHome() {
   show('home'); paintBar();
   $('#gotN').textContent = S.earned.length;
   $('#gotRow').textContent = S.earned.map(k => BY[k].emoji).join('');
-  paintNameArt();
+  paintNameArt(); paintHome();
+}
+function paintHome() {
+  $$('#home .lvl button').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.lv === LV())));
+  $$('#home .tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === S.homeTab)));
+  $$('#home .modes').forEach(m => { m.hidden = m.dataset.tab !== S.homeTab; });
+  $('#home .got').hidden = S.homeTab !== 'ltr';
 }
 function begin(m) {
   show(m); paintBar();
@@ -678,8 +783,9 @@ function boing(el) { el.classList.remove('boing'); void el.offsetWidth; el.class
 /* meet: the board of all letters */
 let meetK = null;
 function paintGrid() {
+  const A = act();
   $('#grid').innerHTML = L.map(x => {
-    const got = S.earned.includes(x.key), on = S.active.includes(x.key) || got;
+    const got = S.earned.includes(x.key), on = A.includes(x.key) || got;
     return `<button class="btn tile${on ? '' : ' off'}${x.key === meetK ? ' lit' : ''}" data-k="${x.key}" aria-label="${x.name}, ${x.animal}"><span class="ltr">${x.ch}</span><span class="emo">${x.emoji}</span>${got ? STAR.replace('<svg', '<svg class="badge"') : ''}</button>`;
   }).join('');
 }
@@ -755,14 +861,14 @@ let B = null;
 function bRound(first) {
   const num = S.bkind === 'num';
   const t = num ? pickNum() : pickTarget();
-  const s = num ? nsc(t) : sc(t);
-  const copies = s <= 1 ? 2 : 3, total = s <= 1 ? 6 : s <= 3 ? 8 : 10;
+  const s = num ? nsc(t) : sc(t), lv = LV();
+  const copies = s <= 1 && lv < 3 ? 2 : 3, total = Math.max([6, 8, 10][lv - 1], s <= 1 ? 6 : s <= 3 ? 8 : 10);
   const all = num ? NORDER : ORDER, twins = num ? nlook(t) : look(t);
-  const inPlay = num ? S.nums : [...new Set(S.active.concat(S.earned))];
+  const inPlay = num ? numsIn() : [...new Set(act().concat(S.earned))];
   const known = inPlay.filter(k => k !== t && !twins.includes(k));
   const out = [];
-  // a look-alike joins only once the target is already fairly well known
-  if (s >= 3) { const tw = shuffle(twins.filter(k => inPlay.includes(k)))[0]; if (tw) out.push(tw); }
+  // a look-alike joins only once the target is already fairly well known (at once at 6-7)
+  if (s >= (lv >= 3 ? 1 : 3)) { const tw = shuffle(twins.filter(k => inPlay.includes(k)))[0]; if (tw) out.push(tw); }
   const pool = shuffle(known).concat(shuffle(known), shuffle(all.filter(k => k !== t && !twins.includes(k) && !known.includes(k))));
   for (const k of pool) if (out.length < total - copies) out.push(k);
   const keys = shuffle(Array(copies).fill(t).concat(out));
@@ -867,7 +973,7 @@ function openPop(html, done) {
 }
 function closePop() { $('#pop').hidden = true; popDone = null; }
 function party(done) {
-  const pals = shuffle([...new Set(S.earned.concat(S.active))]).slice(0, 8);
+  const pals = shuffle([...new Set(S.earned.concat(act()))]).slice(0, 8);
   openPop(`<h2>חמישה כוכבים!</h2><div class="bigstars">${STAR.repeat(5)}</div><div class="parade emo">${pals.map((k, i) => `<span style="--i:${i}">${BY[k].emoji}</span>`).join('')}</div>`, () => { S.bar = 0; save(); paintBar(); done(); });
   confetti(70); play(['p_party']);
 }
@@ -921,7 +1027,15 @@ function disarm() { clearTimeout(armT); const b = $('#reset'); b.classList.remov
 /* ---------- events ---------- */
 $('#go').addEventListener('click', () => { goHome(); play(['p_hello']); prefetch(); });
 $('#homeBtn').addEventListener('click', goHome);
-$$('[data-go]').forEach(b => b.addEventListener('click', () => begin(b.dataset.go)));
+// a card may open a game already set to letters or to numbers (balloons, "who is different", tracing)
+const KINDS = { balloon: 'bkind', odd: 'oddKind', trace: 'traceKind' };
+$$('[data-go]').forEach(b => b.addEventListener('click', () => {
+  const m = b.dataset.go, k = b.dataset.kind;
+  if (k && KINDS[m]) { S[KINDS[m]] = k; save(); }
+  begin(m);
+}));
+$$('#home .tab').forEach(b => b.addEventListener('click', () => { S.homeTab = b.dataset.tab; save(); paintHome(); play(['t_' + S.homeTab]); }));
+$$('#home .lvl button').forEach(b => b.addEventListener('click', () => { S.level = +b.dataset.lv; save(); paintHome(); }));
 $('#grid').addEventListener('click', e => { const b = e.target.closest('.tile'); if (b) meet(b.dataset.k); });
 $('#stage').addEventListener('click', () => { if (meetK) meet(meetK); else play(['p_meet']); });
 $('#choices').addEventListener('click', e => { const b = e.target.closest('.choice'); if (b) choose(b); });
@@ -980,7 +1094,8 @@ window.LZ = {
   D, L, BY, ORDER, NUMS, NBY, NORDER, GROUPS, NGROUPS, look, nlook, COLORS, PRAISE, STAR,
   $, $$, pick, shuffle, wpick, word, dots, reduced,
   play, stop, later, save, bump, nbump, sc, nsc, pickTarget, pickNum, afterRound, confetti, boing,
-  nameLetters, setKidName, FINAL,
+  nameLetters, setKidName, FINAL, sound, SOUNDS,
+  level: LV, inPlay: act, numsInPlay: numsIn, keyOf: ch => BYCH[FINAL[ch] || ch],
 };
 
 /* ---------- boot ---------- */
@@ -995,6 +1110,7 @@ else boot((window.claude && window.claude.hot && window.claude.hot.data) || {});
 <script src="games/count.js"></script>
 <script src="games/trace.js"></script>
 <script src="games/name.js"></script>
+<script src="games/spell.js"></script>
 <script src="games/basket.js"></script>
 </body>
 </html>

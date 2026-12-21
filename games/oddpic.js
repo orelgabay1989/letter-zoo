@@ -18,17 +18,20 @@ function build() {
   });
 }
 
+// The age level chosen on the home screen sets the rows: up to 5 -> the easy rows only;
+// 5-6 -> mostly the middle rows, some easy ones; 6-7 -> mostly the hardest rows, some middle ones.
 function pickPuzzle() {
-  const S = LZ.S, all = D().puzzles;
+  const S = LZ.S, all = D().puzzles, lv = LZ.level();
   if (!Array.isArray(S.opSeen)) S.opSeen = [];
-  const ok = S.opOk || 0, maxLvl = ok < 4 ? 1 : ok < 10 ? 2 : 3;
-  const mk = () => all.filter(p => p.lvl <= maxLvl && !S.opSeen.includes(p.id) && p.id !== prevId);
+  const band = lv === 1 ? [1] : [lv - 1, lv];
+  const mk = () => all.filter(p => band.includes(p.lvl) && !S.opSeen.includes(p.id) && p.id !== prevId);
   let pool = mk();
   if (!pool.length) { S.opSeen = S.opSeen.slice(-5); pool = mk(); }
+  if (!pool.length) pool = all.filter(p => band.includes(p.lvl) && p.id !== prevId);
   if (!pool.length) pool = all.filter(p => p.id !== prevId);
   if (!pool.length) pool = all;
-  const top = pool.filter(p => p.lvl === maxLvl);
-  return LZ.pick(top.length && Math.random() < .6 ? top : pool);
+  const top = pool.filter(p => p.lvl === lv);
+  return LZ.pick(top.length && Math.random() < .75 ? top : pool);
 }
 
 // In a starting-letter row, the first letter of each name (with its niqqud) stands out.

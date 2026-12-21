@@ -20,9 +20,10 @@ function build() {
 function paintKind() { $$('.kind button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kind === kind()))); }
 
 function pickOdd(x, num, s) {
-  const S = LZ.S, tw = num ? LZ.nlook(x) : LZ.look(x);
-  if (s >= 2 && tw.length) return LZ.pick(tw);
-  const inPlay = num ? S.nums : [...new Set(S.active.concat(S.earned))];
+  // the odd one is a look-alike once the letter is fairly known; at 5-6 sooner, at 6-7 always (when it has one)
+  const S = LZ.S, tw = num ? LZ.nlook(x) : LZ.look(x), lv = LZ.level();
+  if (s >= [2, 1, 0][lv - 1] && tw.length) return LZ.pick(tw);
+  const inPlay = num ? LZ.numsInPlay() : [...new Set(LZ.inPlay().concat(S.earned))];
   const all = num ? LZ.NORDER : LZ.ORDER;
   let pool = inPlay.filter(k => k !== x && !tw.includes(k));
   if (!pool.length) pool = all.filter(k => k !== x && !tw.includes(k));
@@ -33,7 +34,7 @@ function round(first) {
   const num = kind() === 'num';
   const x = num ? LZ.pickNum() : LZ.pickTarget();
   const s = num ? LZ.nsc(x) : LZ.sc(x);
-  const n = s <= 1 ? 4 : s <= 3 ? 5 : 6;
+  const n = Math.max(LZ.level() + 3, s <= 1 ? 4 : s <= 3 ? 5 : 6); // more cards at the older levels
   const y = pickOdd(x, num, s);
   O = { x, y, num, wrong: 0, lock: false };
   LZ.save(); paintKind();
